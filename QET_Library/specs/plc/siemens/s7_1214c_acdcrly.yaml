@@ -1,0 +1,77 @@
+# Siemens S7-1200 CPU 1214C AC/DC/RLY. Terminals checked against Siemens wiring diagram
+# 47319150603 (214-1BG40-0XB0), hand test by the user 2026-11-18:
+#   X10: L1 N PE (120-240 VAC in), L+ M (24 VDC sensor supply out)
+#   X11: 1M DIa.0-.7 DIb.0-.5 (24 VDC inputs) | 2M AI0 AI1 (analog inputs)
+#   X12: 1L DQa.0-.4 | 2L DQa.5-.7 DQb.0-.1 (relay outputs, two commons)
+brand: Siemens
+model: CPU 1214C AC/DC/RLY
+order_no: 6ES7214-1BG40-0XB0
+key: plc_s7_1214c_acdcrly
+names:
+  en: Siemens S7-1200 CPU 1214C AC/DC/RLY
+  fr: Siemens S7-1200 UC 1214C AC/DC/RLY
+  de: Siemens S7-1200 CPU 1214C AC/DC/RLY
+description: "S7-1200 CPU, 120-240 VAC supply, 14 DI 24 VDC, 10 DQ relay (2 commons), 2 AI 0-10 V, PROFINET"
+supply: 120-240VAC
+source: "Siemens wiring diagram 47319150603 (CPU 1214C AC/DC/RLY, 214-1BG40-0XB0)"
+unverified: false
+# What QET_Automation needs to wire it (written to QET_Automation\library\plc_profiles\<key>.yaml).
+# The relay commons and the outputs each one serves are taken from the pin order of X12.
+profile:
+  address_style: siemens
+  supply: {L1: L1, N: N, PE: PE}
+  input_commons: {1M: 0V}
+  ethernet: PN
+  rs485: null
+blocks:
+  - id: X10
+    edge: n
+    pins:
+      - {name: L1}
+      - {name: N}
+      - {name: PE}
+      - {name: L+}
+      - {name: M}
+  - id: X11
+    edge: n
+    pins:
+      - {name: 1M}
+      - {name: DIa.0, address: I0.0}
+      - {name: DIa.1, address: I0.1}
+      - {name: DIa.2, address: I0.2}
+      - {name: DIa.3, address: I0.3}
+      - {name: DIa.4, address: I0.4}
+      - {name: DIa.5, address: I0.5}
+      - {name: DIa.6, address: I0.6}
+      - {name: DIa.7, address: I0.7}
+      - {name: DIb.0, address: I1.0}
+      - {name: DIb.1, address: I1.1}
+      - {name: DIb.2, address: I1.2}
+      - {name: DIb.3, address: I1.3}
+      - {name: DIb.4, address: I1.4}
+      - {name: DIb.5, address: I1.5}
+  - id: X11_AI
+    edge: n
+    pins:
+      - {name: 2M}
+      - {name: AI0, address: IW64}
+      - {name: AI1, address: IW66}
+  - id: X12
+    edge: s
+    pins:
+      - {name: 1L}
+      - {name: DQa.0, address: Q0.0}
+      - {name: DQa.1, address: Q0.1}
+      - {name: DQa.2, address: Q0.2}
+      - {name: DQa.3, address: Q0.3}
+      - {name: DQa.4, address: Q0.4}
+      - {name: 2L}
+      - {name: DQa.5, address: Q0.5}
+      - {name: DQa.6, address: Q0.6}
+      - {name: DQa.7, address: Q0.7}
+      - {name: DQb.0, address: Q1.0}
+      - {name: DQb.1, address: Q1.1}
+  - id: X1
+    edge: e
+    pins:
+      - {name: PN, label: P1}

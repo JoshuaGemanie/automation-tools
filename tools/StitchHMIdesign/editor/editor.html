@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<title>HMI screen editor</title>
+<script src="/apply_edits.js"></script>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font:13px/1.35 "Segoe UI",Inter,sans-serif;color:#191C1E;background:#E3E5E9;height:100vh;display:flex;flex-direction:column;overflow:hidden}
+header{display:flex;align-items:center;gap:6px;padding:6px 10px;background:#fff;border-bottom:1px solid #C3C5D7;flex-wrap:wrap}
+header .sep{width:1px;height:22px;background:#C3C5D7;margin:0 4px}
+button,select,input{font:inherit}
+button{height:28px;padding:0 10px;border:1px solid #C3C5D7;background:#F8F9FB;border-radius:3px;cursor:pointer;white-space:nowrap}
+button:hover{background:#EDEEF0}
+button.pri{background:#003FB1;border-color:#003FB1;color:#fff}
+button.pri:hover{background:#00349A}
+button:disabled{opacity:.5;cursor:default}
+select{height:28px;border:1px solid #C3C5D7;border-radius:3px;background:#fff}
+#page{max-width:330px}
+#status{margin-left:auto;color:#555F6D;font-size:12px}
+#status.dirty{color:#BA1A1A;font-weight:600}
+#main{flex:1;display:flex;min-height:0}
+#stageWrap{flex:1;overflow:auto;padding:14px;position:relative}
+#stage{position:relative;width:1024px;height:600px;transform-origin:0 0;box-shadow:0 1px 6px rgba(0,0,0,.25);background:#fff}
+#fr{position:absolute;inset:0;width:1024px;height:600px;border:0;pointer-events:none}
+#ov{position:absolute;inset:0;cursor:default}
+#hover,#box{position:absolute;pointer-events:none;display:none}
+#hover{outline:1px dashed #F08C00}
+#box{outline:2px solid #0B7BFF;background:rgba(11,123,255,.06)}
+#box.dia{outline-color:#16A34A;background:rgba(22,163,74,.08)}
+#handle{position:absolute;width:12px;height:12px;right:-7px;bottom:-7px;background:#0B7BFF;border:2px solid #fff;pointer-events:auto;cursor:nwse-resize}
+#box.dia #handle{background:#16A34A}
+#tip{position:absolute;pointer-events:none;background:#191C1E;color:#fff;font:11px/1.3 Consolas,monospace;padding:2px 5px;border-radius:2px;white-space:nowrap;display:none;z-index:5}
+aside{width:340px;flex-shrink:0;background:#fff;border-left:1px solid #C3C5D7;overflow:auto;padding:10px 12px}
+aside h3{margin:14px 0 6px;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:#434654}
+aside h3:first-child{margin-top:0}
+.crumbs{display:flex;flex-wrap:wrap;gap:3px;margin-bottom:6px}
+.crumbs span{font:11px Consolas,monospace;padding:1px 4px;background:#EDEEF0;border-radius:2px;cursor:pointer}
+.crumbs span.cur{background:#0B7BFF;color:#fff}
+.note{font-size:12px;color:#555F6D;margin:4px 0}
+.note.dia{color:#15803D}
+.note.warn{color:#A15C00}
+.grid{display:grid;grid-template-columns:62px 1fr 1fr;gap:4px 6px;align-items:center}
+.grid label{color:#555F6D;font-size:12px}
+.grid input,.grid select{width:100%;height:26px;border:1px solid #C3C5D7;border-radius:3px;padding:0 5px;background:#fff}
+.grid .wide{grid-column:2/4}
+.col{display:flex;gap:4px}
+.col input[type=color]{width:30px;padding:1px;flex-shrink:0}
+.row{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.texts input{width:100%;height:26px;border:1px solid #C3C5D7;border-radius:3px;padding:0 5px;margin-bottom:4px}
+#hiddenList div{display:flex;justify-content:space-between;align-items:center;font:12px Consolas,monospace;padding:2px 0}
+#log{white-space:pre-wrap;font:11px/1.35 Consolas,monospace;background:#F4F5F7;border:1px solid #E1E2E6;padding:6px;max-height:260px;overflow:auto;margin:6px 0 0}
+#links a{display:inline-block;margin:4px 8px 0 0}
+#preview{width:100%;border:1px solid #C3C5D7;margin-top:6px;display:none}
+.help{font-size:12px;color:#555F6D;margin:0;padding-left:16px}
+.help li{margin:2px 0}
+kbd{font:11px Consolas,monospace;background:#EDEEF0;border:1px solid #C3C5D7;border-bottom-width:2px;border-radius:3px;padding:0 3px}
+</style>
+</head>
+<body>
+<header>
+  <select id="page" title="Page (folder with code.html)"></select>
+  <button id="save" class="pri" title="Ctrl+S">Save</button>
+  <button id="undo" title="Ctrl+Z">Undo</button>
+  <button id="redo" title="Ctrl+Y">Redo</button>
+  <span class="sep"></span>
+  <button id="addBox" title="Add a border rectangle">+ Rectangle</button>
+  <button id="addText" title="Add a text label">+ Text</button>
+  <span class="sep"></span>
+  <select id="zoom"><option value="fit">Fit</option><option value="1">100%</option><option value="0.75">75%</option><option value="0.5">50%</option></select>
+  <span class="sep"></span>
+  <button id="generate" class="pri">Generate</button>
+  <label title="Also write a copy of the DIAScreen project with the moved elements"><input type="checkbox" id="useDpa" checked/> update .dpa copy</label>
+  <span id="status"></span>
+</header>
+<div id="main">
+  <div id="stageWrap"><div id="stage">
+    <iframe id="fr"></iframe>
+    <div id="ov"><div id="hover"></div><div id="box"><div id="handle"></div></div><div id="tip"></div></div>
+  </div></div>
+  <aside>
+    <h3>Selected</h3>
+    <div id="selPanel"><p class="note">Click an element on the screen.</p></div>
+    <h3>Hidden elements</h3>
+    <div id="hiddenList"><p class="note">None.</p></div>
+    <h3>Generate</h3>
+    <p class="note" id="pageInfo"></p>
+    <div class="grid">
+      <label>.dpa in</label><input class="wide" id="dpaIn"/>
+      <label>.dpa out</label><input class="wide" id="dpaOut"/>
+    </div>
+    <pre id="log"></pre>
+    <div id="links"></div>
+    <img id="preview" alt="new screen.png"/>
+    <h3>How to</h3>
+    <ul class="help">
+      <li>Click selects the deepest element; click a name in the path above it to select a parent. <kbd>Alt</kbd>+click = parent.</li>
+      <li>Drag to move (start inside the blue box); drag the corner square to resize.</li>
+      <li><kbd>←↑→↓</kbd> move 1 px, <kbd>Shift</kbd> 10 px. <kbd>Del</kbd> hides it. <kbd>Esc</kbd> deselects.</li>
+      <li>Double-click to edit its text in the panel.</li>
+      <li>Green box = a DIAScreen element (touch area, lamp, value): moving it moves it in the .dpa copy too.</li>
+      <li>Generate saves, makes screen.png, the background SVG and the .dpa copy. Pictures still go into DIAScreen by hand.</li>
+    </ul>
+  </aside>
+</div>
+<script>
+"use strict";
+const $ = s => document.querySelector(s);
+const fr = $("#fr"), ov = $("#ov"), box = $("#box"), hov = $("#hover"), tip = $("#tip"), stage = $("#stage");
+const DIA = /^(nav|btn|lamp|val|ind|clock)-/;
+let P = null, model = {version: 1, items: []}, last = "", hist = [], fut = [], dirty = false;
+let sel = null, selKey = null, zoom = 1, pageInfo = {};
+
+const doc = () => fr.contentDocument;
+const snap = () => JSON.stringify(model);
+function setStatus(t) { const s = $("#status"); s.textContent = t || (dirty ? "unsaved changes" : "saved"); s.className = dirty ? "dirty" : ""; }
+async function api(url, body) {
+  const r = await fetch(url, body === undefined ? {} : {method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify(body)});
+  const j = await r.json();
+  if (j && j.error) throw new Error(j.error);
+  return j;
+}
+
+// ---------------------------------------------------------------- pages
+async function loadPages(keep) {
+  const pages = await api("/api/pages");
+  const s = $("#page");
+  s.innerHTML = pages.map(p => `<option value="${p.path}">${p.path}${p.edited ? "  ✎" : ""}</option>`).join("");
+  const want = keep || localStorage.getItem("screenEditorPage") || "bagmaker_test_v1/home_v5";
+  if (pages.some(p => p.path === want)) s.value = want;
+}
+async function openPage(p) {
+  if (dirty && !confirm("Discard the unsaved changes on " + P + "?")) { $("#page").value = P; return; }
+  P = p; localStorage.setItem("screenEditorPage", p);
+  pageInfo = await api("/api/page?p=" + encodeURIComponent(p));
+  model = pageInfo.edits; last = snap(); hist = []; fut = []; dirty = false;
+  select(null);
+  const inf = [];
+  inf.push(pageInfo.screen ? `DIAScreen screen ${pageInfo.screen}.` : "Not a DIAScreen screen: Generate makes screen.png and the background SVG only.");
+  if (!pageInfo.layer_ok) inf.push("Its code.html does not have the saved edits (regenerated?): Save puts them back.");
+  $("#pageInfo").textContent = inf.join(" ");
+  $("#pageInfo").className = "note" + (pageInfo.layer_ok ? "" : " warn");
+  $("#useDpa").disabled = !pageInfo.screen;
+  $("#log").textContent = ""; $("#links").innerHTML = ""; $("#preview").style.display = "none";
+  reload();
+  setStatus();
+}
+function reload() {
+  fr.onload = () => { applyAll(); if (selKey) select(findByKey(selKey)); renderHidden(); };
+  fr.src = `/page/${P}/code.html?clean=1&t=${Date.now()}`;
+}
+function applyAll() {
+  const d = doc(); if (!d || !d.body) return;
+  applyScreenEdits(d, model);
+  d.querySelectorAll(".ed-add").forEach(e => e.style.setProperty("pointer-events", "auto", "important"));
+  refreshBox();
+}
+
+// ---------------------------------------------------------------- model
+function selOf(el) {
+  if (el.id) return "#" + CSS.escape(el.id);
+  const parts = [];
+  while (el && el !== doc().body) {
+    if (el.id) { parts.unshift("#" + CSS.escape(el.id)); return parts.join(" > "); }
+    const i = Array.prototype.indexOf.call(el.parentElement.children, el) + 1;
+    parts.unshift(el.tagName.toLowerCase() + ":nth-child(" + i + ")");
+    el = el.parentElement;
+  }
+  parts.unshift("body");
+  return parts.join(" > ");
+}
+const isAdd = el => el && el.classList.contains("ed-add");
+function keyOf(el) { return isAdd(el) ? "add:" + el.id : selOf(el); }
+function findByKey(k) {
+  if (!k) return null;
+  try { return k.startsWith("add:") ? doc().getElementById(k.slice(4)) : doc().querySelector(k); } catch (e) { return null; }
+}
+function itemOf(el, create) {
+  if (isAdd(el)) return model.items.find(i => i.add && i.id === el.id);
+  const s = selOf(el);
+  let it = model.items.find(i => !i.add && i.sel === s);
+  if (!it && create) { it = {sel: s}; model.items.push(it); }
+  return it;
+}
+function prune() {   // drop page-element items with nothing left in them
+  model.items = model.items.filter(i => i.add || Object.keys(i).some(k => k !== "sel" && i[k] != null &&
+    !(k === "texts" && !Object.keys(i.texts).length) && !((k === "dx" || k === "dy") && !i[k])));
+}
+function commit(needReload) {
+  prune();
+  const now = snap();
+  if (now !== last) { hist.push(last); fut = []; last = now; dirty = true; }
+  if (needReload) reload(); else { applyAll(); renderHidden(); }
+  renderPanel(); setStatus();
+}
+function undo() { if (!hist.length) return; fut.push(last); last = hist.pop(); model = JSON.parse(last); dirty = true; reload(); renderPanel(); setStatus(); }
+function redo() { if (!fut.length) return; hist.push(last); last = fut.pop(); model = JSON.parse(last); dirty = true; reload(); renderPanel(); setStatus(); }
+
+// ---------------------------------------------------------------- selection
+function select(el) {
+  sel = el || null; selKey = sel ? keyOf(sel) : null;
+  refreshBox(); renderPanel();
+}
+function rectOf(el) { const r = el.getBoundingClientRect(); return {x: r.left, y: r.top, w: r.width, h: r.height}; }
+function place(div, r) { Object.assign(div.style, {display: "block", left: r.x + "px", top: r.y + "px", width: r.w + "px", height: r.h + "px"}); }
+function refreshBox() {
+  if (!sel || !sel.isConnected) { box.style.display = "none"; return; }
+  place(box, rectOf(sel));
+  box.classList.toggle("dia", DIA.test(sel.id || ""));
+  updateBoxFields();
+}
+function label(el) {
+  if (!el) return "";
+  let s = el.tagName.toLowerCase();
+  if (el.id) s += "#" + el.id;
+  else if (el.classList.length) s += "." + [...el.classList].slice(0, 2).join(".");
+  return s;
+}
+function pick(x, y) {
+  const el = doc().elementFromPoint(x, y);
+  return !el || el === doc().body || el === doc().documentElement ? null : el;
+}
+
+// ---------------------------------------------------------------- mouse
+let drag = null;
+function pos(ev) { const r = stage.getBoundingClientRect(); return {x: (ev.clientX - r.left) / zoom, y: (ev.clientY - r.top) / zoom}; }
+const inside = (r, p) => p.x >= r.x && p.x <= r.x + r.w && p.y >= r.y && p.y <= r.y + r.h;
+ov.addEventListener("mousedown", ev => {
+  if (ev.button !== 0) return;
+  ev.preventDefault();
+  const p = pos(ev);
+  if (ev.altKey && sel) { if (sel.parentElement && sel.parentElement !== doc().body) select(sel.parentElement); return; }
+  const hit = pick(p.x, p.y);
+  const resize = ev.target.id === "handle";
+  const onSel = sel && (resize || inside(rectOf(sel), p));
+  drag = {p, hit, resize, onSel, moved: false};
+});
+window.addEventListener("mousemove", ev => {
+  if (!P || !doc()) return;
+  const p = pos(ev);
+  if (!drag) {
+    const over = ev.target === ov || ov.contains(ev.target);
+    const h = over ? pick(p.x, p.y) : null;
+    if (h && h !== sel) { place(hov, rectOf(h)); tip.textContent = label(h); tip.style.display = "block";
+      tip.style.left = Math.min(p.x + 12, 900) + "px"; tip.style.top = Math.min(p.y + 14, 580) + "px"; }
+    else { hov.style.display = "none"; tip.style.display = "none"; }
+    return;
+  }
+  const dx = p.x - drag.p.x, dy = p.y - drag.p.y;
+  if (!drag.moved) {
+    if (Math.abs(dx) < 3 && Math.abs(dy) < 3) return;
+    drag.moved = true;
+    if (!drag.onSel) select(drag.hit);
+    if (!sel) { drag = null; return; }
+    hov.style.display = "none"; tip.style.display = "none";
+    const it = itemOf(sel, true), r = rectOf(sel);
+    drag.it = it;
+    drag.start = drag.resize ? {w: it.w ?? r.w, h: it.h ?? r.h} : (it.add ? {x: it.x, y: it.y} : {x: it.dx || 0, y: it.dy || 0});
+  }
+  const it = drag.it, s = drag.start;
+  if (drag.resize) { it.w = Math.max(1, Math.round(s.w + dx)); it.h = Math.max(1, Math.round(s.h + dy)); }
+  else if (it.add) { it.x = Math.round(s.x + dx); it.y = Math.round(s.y + dy); }
+  else { it.dx = Math.round(s.x + dx); it.dy = Math.round(s.y + dy); }
+  applyAll();
+  tip.textContent = drag.resize ? `${it.w} × ${it.h}` : (it.add ? `x ${it.x}  y ${it.y}` : `moved ${it.dx}, ${it.dy}`);
+  tip.style.display = "block"; tip.style.left = Math.min(p.x + 12, 900) + "px"; tip.style.top = Math.min(p.y + 14, 580) + "px";
+});
+window.addEventListener("mouseup", () => {
+  if (!drag) return;
+  const d = drag; drag = null; tip.style.display = "none";
+  if (d.moved) commit(false);
+  else if (!d.resize) select(d.hit);
+});
+ov.addEventListener("dblclick", ev => {
+  const p = pos(ev), h = pick(p.x, p.y);
+  if (h) select(h);
+  const t = document.querySelector("#selPanel .texts input");
+  if (t) { t.focus(); t.select(); }
+});
+ov.addEventListener("mouseleave", () => { if (!drag) { hov.style.display = "none"; tip.style.display = "none"; } });
+
+// ---------------------------------------------------------------- keyboard
+window.addEventListener("keydown", ev => {
+  const typing = /INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName);
+  if ((ev.ctrlKey || ev.metaKey) && ev.key.toLowerCase() === "s") { ev.preventDefault(); save(); return; }
+  if (typing) { if (ev.key === "Enter") document.activeElement.blur(); return; }
+  if ((ev.ctrlKey || ev.metaKey) && ev.key.toLowerCase() === "z") { ev.preventDefault(); ev.shiftKey ? redo() : undo(); return; }
+  if ((ev.ctrlKey || ev.metaKey) && ev.key.toLowerCase() === "y") { ev.preventDefault(); redo(); return; }
+  if (ev.key === "Escape") { select(null); return; }
+  if (!sel) return;
+  const step = ev.shiftKey ? 10 : 1;
+  const mv = {ArrowLeft: [-step, 0], ArrowRight: [step, 0], ArrowUp: [0, -step], ArrowDown: [0, step]}[ev.key];
+  if (mv) {
+    ev.preventDefault();
+    const it = itemOf(sel, true);
+    if (it.add) { it.x += mv[0]; it.y += mv[1]; } else { it.dx = (it.dx || 0) + mv[0]; it.dy = (it.dy || 0) + mv[1]; }
+    commit(false);
+  } else if (ev.key === "Delete") { ev.preventDefault(); hideOrDelete(); }
+});
+
+// ---------------------------------------------------------------- panel
+const esc = s => String(s ?? "").replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
+function hex(c) {   // computed rgb() -> #rrggbb for the colour pickers
+  const m = /rgba?\((\d+),\s*(\d+),\s*(\d+)/.exec(c || ""); if (!m) return "#000000";
+  return "#" + [m[1], m[2], m[3]].map(v => (+v).toString(16).padStart(2, "0")).join("");
+}
+function colourField(id, val, ph) {
+  return `<div class="col wide"><input id="${id}" value="${esc(val)}" placeholder="${esc(ph)}"/>` +
+         `<input type="color" data-for="${id}" value="${/^#[0-9a-f]{6}$/i.test(val || "") ? val : hex(ph)}"/></div>`;
+}
+function textNodes(el) {
+  const it = itemOf(el, false) || {}, t = it.texts || {};
+  return [...el.childNodes].map((n, i) => [n, i]).filter(([n, i]) => n.nodeType === 3 && (n.nodeValue.trim() || t[i] != null));
+}
+function renderPanel() {
+  const pn = $("#selPanel");
+  if (!sel || !sel.isConnected) { pn.innerHTML = '<p class="note">Click an element on the screen.</p>'; return; }
+  const it = itemOf(sel, false) || {}, add = isAdd(sel), cs = doc().defaultView.getComputedStyle(sel);
+  const chain = []; for (let e = sel; e && e !== doc().body; e = e.parentElement) chain.unshift(e);
+  let h = '<div class="crumbs">' + chain.map((e, n) => `<span data-n="${n}" class="${e === sel ? "cur" : ""}">${esc(label(e))}</span>`).join("") + "</div>";
+  if (DIA.test(sel.id || "")) h += `<p class="note dia">DIAScreen element <b>${esc(sel.id)}</b>: moving or resizing it also moves it in the .dpa copy.</p>`;
+  else if (sel.querySelector && sel.querySelector("[id]") && [...sel.querySelectorAll("[id]")].some(e => DIA.test(e.id)))
+    h += '<p class="note dia">Contains DIAScreen elements: moving this moves them too.</p>';
+  h += '<div class="grid">';
+  h += `<label>Box</label><span class="wide" id="boxInfo" style="font:12px Consolas,monospace"></span>`;
+  if (add) h += `<label>X / Y</label><input id="f_x" type="number" value="${it.x}"/><input id="f_y" type="number" value="${it.y}"/>`;
+  else h += `<label>Move</label><input id="f_dx" type="number" value="${it.dx || 0}" title="right, px"/><input id="f_dy" type="number" value="${it.dy || 0}" title="down, px"/>`;
+  if (!(add && it.add === "text")) h += `<label>W / H</label><input id="f_w" type="number" value="${it.w ?? ""}" placeholder="${Math.round(sel.offsetWidth)}"/><input id="f_h" type="number" value="${it.h ?? ""}" placeholder="${Math.round(sel.offsetHeight)}"/>`;
+  h += "</div>";
+  const tn = add ? [] : textNodes(sel);
+  if (add && it.add === "text") h += `<h3>Text</h3><div class="texts"><input id="f_text" value="${esc(it.text)}"/></div>`;
+  else if (tn.length) h += "<h3>Text</h3><div class=\"texts\">" + tn.map(([n, i]) => `<input data-ti="${i}" value="${esc(n.nodeValue.trim() ? n.nodeValue : (it.texts || {})[i])}"/>`).join("") + "</div>";
+  h += '<div class="grid" style="margin-top:8px">';
+  h += `<label>Font px</label><input id="f_size" type="number" value="${it.size ?? ""}" placeholder="${parseFloat(cs.fontSize)}"/><span></span>`;
+  h += `<label>Text col.</label>${colourField("f_color", it.color, cs.color)}`;
+  const bm = /^(\d+(?:\.\d+)?)px (\w+) (.+)$/.exec(it.border || "") || [];
+  const st = it.border === "none" ? "none" : (bm[2] || "");
+  h += `<label>Border</label><input id="f_bw" type="number" min="0" value="${bm[1] ?? ""}" placeholder="${parseFloat(cs.borderTopWidth)}"/>` +
+       `<select id="f_bs">${["", "solid", "dashed", "dotted", "none"].map(o => `<option value="${o}" ${o === st ? "selected" : ""}>${o || "(page)"}</option>`).join("")}</select>`;
+  h += `<label>Border col.</label>${colourField("f_bc", bm[3], cs.borderTopColor)}`;
+  h += `<label>Corner px</label><input id="f_radius" type="number" min="0" value="${it.radius ?? ""}" placeholder="${parseFloat(cs.borderTopLeftRadius)}"/><span></span>`;
+  h += `<label>Fill</label>${colourField("f_fill", it.fill, cs.backgroundColor)}`;
+  if (add && it.add === "text") h += `<label>Style</label><label><input type="checkbox" id="f_bold" ${it.bold ? "checked" : ""}/> bold</label><label><input type="checkbox" id="f_mono" ${it.mono ? "checked" : ""}/> mono</label>`;
+  h += "</div><div class=\"row\">";
+  h += `<button id="b_hide">${add ? "Delete" : "Hide"}</button><button id="b_reset" ${itemOf(sel, false) && !add ? "" : "disabled"}>Undo all on this</button>`;
+  h += "</div>";
+  pn.innerHTML = h;
+  updateBoxFields();
+  pn.querySelectorAll(".crumbs span").forEach(s => s.onclick = () => select(chain[+s.dataset.n]));
+  pn.querySelectorAll("input,select").forEach(i => i.addEventListener("change", fieldChanged));
+  pn.querySelectorAll("input[type=color]").forEach(i => i.addEventListener("input", () => { $("#" + i.dataset.for).value = i.value; }));
+  $("#b_hide").onclick = hideOrDelete;
+  $("#b_reset").onclick = () => { model.items = model.items.filter(i => i !== itemOf(sel, false)); commit(true); };
+}
+function updateBoxFields() {
+  const b = $("#boxInfo"); if (!b || !sel) return;
+  const r = rectOf(sel); b.textContent = `x ${Math.round(r.x)}  y ${Math.round(r.y)}  w ${Math.round(r.w)}  h ${Math.round(r.h)}`;
+}
+function num(id) { const v = $("#" + id).value.trim(); return v === "" ? null : Math.round(+v); }
+function str(id) { const v = $("#" + id).value.trim(); return v === "" ? null : v; }
+function fieldChanged(ev) {
+  const t = ev.target;
+  if (t.type === "color") $("#" + t.dataset.for).value = t.value;
+  const it = itemOf(sel, true), before = JSON.stringify(it);
+  if (it.add) { it.x = num("f_x") ?? 0; it.y = num("f_y") ?? 0; }
+  else { it.dx = num("f_dx") || null; it.dy = num("f_dy") || null; }
+  if ($("#f_w")) { it.w = num("f_w"); it.h = num("f_h"); }
+  if ($("#f_text")) it.text = $("#f_text").value;
+  const texts = Object.assign({}, it.texts || {});
+  document.querySelectorAll("#selPanel .texts input[data-ti]").forEach(i => {
+    const n = sel.childNodes[+i.dataset.ti];
+    if (n && i.value !== n.nodeValue) texts[i.dataset.ti] = i.value;
+  });
+  if (!it.add) it.texts = Object.keys(texts).length ? texts : null;
+  it.size = num("f_size"); it.color = str("f_color"); it.fill = str("f_fill"); it.radius = num("f_radius");
+  const bs = $("#f_bs").value, bw = num("f_bw"), bc = str("f_bc");
+  it.border = bs === "none" ? "none" : bs ? `${bw ?? 1}px ${bs} ${bc || hex(doc().defaultView.getComputedStyle(sel).borderTopColor)}` : null;
+  if ($("#f_bold")) { it.bold = $("#f_bold").checked || null; it.mono = $("#f_mono").checked || null; }
+  for (const k of Object.keys(it)) if (it[k] == null) delete it[k];
+  // a value taken away (field cleared) needs a fresh page, the rest is applied on top
+  const removed = Object.keys(JSON.parse(before)).some(k => !(k in it)) || (it.texts && Object.keys(JSON.parse(before).texts || {}).some(k => !(k in it.texts)));
+  commit(removed);
+}
+function hideOrDelete() {
+  if (!sel) return;
+  if (isAdd(sel)) { const id = sel.id; model.items = model.items.filter(i => !(i.add && i.id === id)); select(null); commit(true); return; }
+  if (DIA.test(sel.id || "") && !confirm(sel.id + " is a DIAScreen element. Hiding it here does not delete it from the .dpa (do that in DIAScreen). Hide it?")) return;
+  itemOf(sel, true).hide = true; select(null); commit(false);
+}
+function renderHidden() {
+  const hs = model.items.filter(i => i.hide), d = $("#hiddenList");
+  if (!hs.length) { d.innerHTML = '<p class="note">None.</p>'; return; }
+  d.innerHTML = hs.map((i, n) => `<div><span title="${esc(i.sel)}">${esc(i.sel.length > 34 ? "…" + i.sel.slice(-33) : i.sel)}</span><button data-n="${n}">Show</button></div>`).join("");
+  d.querySelectorAll("button").forEach(b => b.onclick = () => { delete hs[+b.dataset.n].hide; commit(true); });
+}
+function addItem(kind) {
+  let n = 1; while (model.items.some(i => i.id === "ed-" + n)) n++;
+  const it = kind === "box" ? {add: "box", id: "ed-" + n, x: 380, y: 220, w: 200, h: 100, border: "2px solid #C3C5D7", radius: 2}
+                            : {add: "text", id: "ed-" + n, x: 400, y: 260, text: "New text", size: 14, color: "#191C1E"};
+  model.items.push(it); commit(false);
+  select(doc().getElementById(it.id));
+}
+
+// ---------------------------------------------------------------- save / generate
+async function save() {
+  if (!P) return;
+  try { await api("/api/save", {p: P, edits: model}); dirty = false; pageInfo.layer_ok = true; setStatus("saved"); loadPages(P); }
+  catch (e) { setStatus("save failed: " + e.message); }
+}
+async function generate() {
+  await save(); if (dirty) return;
+  const log = $("#log"); log.textContent = "starting…\n"; $("#links").innerHTML = ""; $("#preview").style.display = "none";
+  $("#generate").disabled = true;
+  try { await api("/api/generate", {p: P, dpa: $("#useDpa").checked && !$("#useDpa").disabled}); }
+  catch (e) { log.textContent = e.message; $("#generate").disabled = false; return; }
+  const t = setInterval(async () => {
+    const j = await api("/api/job");
+    log.textContent = j.log; log.scrollTop = log.scrollHeight;
+    if (j.running) return;
+    clearInterval(t); $("#generate").disabled = false;
+    log.textContent += j.ok ? "\nFinished." : "\nFAILED (see above).";
+    log.scrollTop = log.scrollHeight;
+    if (!j.ok) return;
+    const ts = Date.now(), base = `/page/${P}`;
+    $("#links").innerHTML = [["screen.png", "screen.png"], ["background.svg", "generated/background.svg"], ["moved.csv", "generated/moved.csv"], ["next steps", "generated/NEXT_STEPS.txt"]]
+      .map(([n, f]) => `<a href="${base}/${f}?t=${ts}" target="_blank">${n}</a>`).join("");
+    const im = $("#preview"); im.src = `${base}/screen.png?t=${ts}`; im.style.display = "block";
+  }, 1000);
+}
+
+// ---------------------------------------------------------------- zoom, settings, start
+function fitZoom() {
+  const v = $("#zoom").value, w = $("#stageWrap");
+  zoom = v === "fit" ? Math.min(1, (w.clientWidth - 28) / 1024, (w.clientHeight - 28) / 600) : +v;
+  stage.style.transform = `scale(${zoom})`;
+  stage.style.marginRight = (1024 * zoom - 1024) + "px"; stage.style.marginBottom = (600 * zoom - 600) + "px";
+}
+async function loadSettings() {
+  const s = await api("/api/settings");
+  $("#dpaIn").value = s.dpa_in; $("#dpaOut").value = s.dpa_out;
+  for (const [id, k] of [["#dpaIn", "dpa_in"], ["#dpaOut", "dpa_out"]])
+    $(id).addEventListener("change", () => api("/api/settings", {[k]: $(id).value.trim()}));
+}
+$("#page").onchange = e => openPage(e.target.value);
+$("#save").onclick = save; $("#undo").onclick = undo; $("#redo").onclick = redo;
+$("#addBox").onclick = () => addItem("box"); $("#addText").onclick = () => addItem("text");
+$("#generate").onclick = generate;
+$("#zoom").onchange = fitZoom; window.addEventListener("resize", fitZoom);
+window.addEventListener("beforeunload", e => { if (dirty) { e.preventDefault(); e.returnValue = ""; } });
+(async () => { fitZoom(); await loadSettings(); await loadPages(); openPage($("#page").value); })();
+</script>
+</body></html>

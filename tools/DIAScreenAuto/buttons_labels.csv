@@ -1,0 +1,11 @@
+Type,Count,Label
+Momentary,1,start
+Momentary,1,stop
+Momentary,1,estop
+Momentary,1,auto
+Momentary,1,wash
+Momentary,1,man
+Set to On,1,on
+Set to Off,1,off
+Goto Screen,1,sensors
+Goto Screen,1,main

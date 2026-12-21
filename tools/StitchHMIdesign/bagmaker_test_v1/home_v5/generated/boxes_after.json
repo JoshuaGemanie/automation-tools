@@ -1,0 +1,472 @@
+{
+ "ind-mode": null,
+ "btn-mode-auto": [
+  594.7,
+  4.5,
+  92,
+  38
+ ],
+ "btn-mode-manual": [
+  688.7,
+  4.5,
+  103.3,
+  38
+ ],
+ "btn-mode-wash": [
+  794,
+  4.5,
+  92,
+  38
+ ],
+ "clock-time": [
+  905,
+  7.5,
+  103,
+  32
+ ],
+ "nav-dev-elevator": [
+  90,
+  123,
+  26,
+  26
+ ],
+ "nav-dev-reject": [
+  34,
+  138,
+  26,
+  26
+ ],
+ "nav-dev-selector": [
+  92,
+  190,
+  26,
+  26
+ ],
+ "nav-dev-4st-conv": [
+  159,
+  164,
+  26,
+  26
+ ],
+ "nav-dev-4station": [
+  216,
+  159,
+  26,
+  26
+ ],
+ "nav-dev-bm-infeed": [
+  140,
+  219,
+  26,
+  26
+ ],
+ "nav-dev-bagmaker": [
+  141,
+  296,
+  26,
+  26
+ ],
+ "nav-dev-outfeed": [
+  216,
+  323,
+  26,
+  26
+ ],
+ "nav-dev-scurve": [
+  287,
+  357,
+  26,
+  26
+ ],
+ "nav-dev-main": [
+  395,
+  360,
+  26,
+  26
+ ],
+ "nav-dev-vac": [
+  213,
+  205,
+  26,
+  26
+ ],
+ "nav-dev-end": [
+  485,
+  322,
+  26,
+  26
+ ],
+ "nav-dev-singulator": [
+  260,
+  230,
+  26,
+  26
+ ],
+ "nav-dev-xray": [
+  562,
+  346,
+  26,
+  26
+ ],
+ "nav-dev-xray-outfeed": [
+  565,
+  416,
+  26,
+  26
+ ],
+ "nav-dev-cw-feed": [
+  301,
+  265,
+  26,
+  26
+ ],
+ "nav-dev-checkweigher": [
+  265,
+  312,
+  26,
+  26
+ ],
+ "nav-dev-l3-scurve": [
+  336,
+  334,
+  26,
+  26
+ ],
+ "nav-dev-elevator-row": [
+  334,
+  129,
+  142,
+  22
+ ],
+ "lamp-elevator": [
+  460,
+  134,
+  12,
+  12
+ ],
+ "nav-dev-reject-row": [
+  334,
+  147,
+  142,
+  22
+ ],
+ "lamp-reject": [
+  460,
+  152,
+  12,
+  12
+ ],
+ "nav-dev-selector-row": [
+  334,
+  165,
+  142,
+  22
+ ],
+ "ind-selector": null,
+ "nav-dev-4st-conv-row": [
+  334,
+  183,
+  142,
+  22
+ ],
+ "lamp-4st-conv": [
+  460,
+  188,
+  12,
+  12
+ ],
+ "nav-dev-4station-row": [
+  334,
+  201,
+  142,
+  22
+ ],
+ "lamp-chute-1": [
+  415,
+  206,
+  12,
+  12
+ ],
+ "lamp-chute-2": [
+  430,
+  206,
+  12,
+  12
+ ],
+ "lamp-chute-3": [
+  445,
+  206,
+  12,
+  12
+ ],
+ "lamp-chute-4": [
+  460,
+  206,
+  12,
+  12
+ ],
+ "nav-dev-bm-infeed-row": [
+  334,
+  219,
+  142,
+  22
+ ],
+ "lamp-bm-infeed": [
+  460,
+  224,
+  12,
+  12
+ ],
+ "nav-dev-bagmaker-row": [
+  486,
+  129,
+  133,
+  22
+ ],
+ "lamp-bm-healthy": [
+  588,
+  134,
+  12,
+  12
+ ],
+ "lamp-bm-busy": [
+  603,
+  134,
+  12,
+  12
+ ],
+ "nav-dev-outfeed-row": [
+  486,
+  147,
+  133,
+  22
+ ],
+ "lamp-outfeed": [
+  603,
+  152,
+  12,
+  12
+ ],
+ "nav-dev-scurve-row": [
+  486,
+  165,
+  133,
+  22
+ ],
+ "lamp-scurve": [
+  603,
+  170,
+  12,
+  12
+ ],
+ "nav-dev-main-row": [
+  486,
+  183,
+  133,
+  22
+ ],
+ "lamp-main": [
+  603,
+  188,
+  12,
+  12
+ ],
+ "nav-dev-vac-row": [
+  486,
+  201,
+  133,
+  22
+ ],
+ "lamp-vac": [
+  603,
+  206,
+  12,
+  12
+ ],
+ "nav-dev-end-row": [
+  486,
+  219,
+  133,
+  22
+ ],
+ "lamp-end": [
+  603,
+  224,
+  12,
+  12
+ ],
+ "nav-dev-singulator-row": [
+  629,
+  129,
+  133,
+  22
+ ],
+ "lamp-singulator": [
+  746,
+  134,
+  12,
+  12
+ ],
+ "nav-dev-xray-row": [
+  629,
+  147,
+  133,
+  22
+ ],
+ "lamp-xray": [
+  746,
+  152,
+  12,
+  12
+ ],
+ "nav-dev-xray-outfeed-row": [
+  629,
+  165,
+  133,
+  22
+ ],
+ "lamp-xray-outfeed": [
+  746,
+  170,
+  12,
+  12
+ ],
+ "nav-dev-cw-feed-row": [
+  629,
+  183,
+  133,
+  22
+ ],
+ "lamp-cw-feed": [
+  746,
+  188,
+  12,
+  12
+ ],
+ "nav-dev-checkweigher-row": [
+  629,
+  201,
+  133,
+  22
+ ],
+ "lamp-checkweigher": [
+  746,
+  206,
+  12,
+  12
+ ],
+ "nav-dev-l3-scurve-row": [
+  629,
+  219,
+  133,
+  22
+ ],
+ "lamp-l3-scurve": [
+  746,
+  224,
+  12,
+  12
+ ],
+ "lamp-line1": [
+  42,
+  481,
+  14,
+  14
+ ],
+ "btn-line1-start": [
+  64,
+  464,
+  157.4,
+  48
+ ],
+ "btn-line1-stop": [
+  229.4,
+  464,
+  79.8,
+  48
+ ],
+ "btn-selector-bm": [
+  479.8,
+  464,
+  122.7,
+  48
+ ],
+ "btn-selector-vac": [
+  604.5,
+  464,
+  156.5,
+  48
+ ],
+ "nav-overview": [
+  807,
+  121,
+  219,
+  40
+ ],
+ "nav-alarms": [
+  807,
+  161,
+  219,
+  40
+ ],
+ "lamp-alarm-fault": [
+  982,
+  175,
+  12,
+  12
+ ],
+ "lamp-alarm-warning": [
+  998,
+  175,
+  12,
+  12
+ ],
+ "lamp-line-running": [
+  929.4,
+  218,
+  14,
+  14
+ ],
+ "btn-line-start": [
+  830,
+  238,
+  173,
+  44
+ ],
+ "btn-line-stop": [
+  830,
+  288,
+  173,
+  44
+ ],
+ "btn-line-reset": [
+  830,
+  338,
+  173,
+  44
+ ],
+ "lamp-reset-needed": [
+  830,
+  388,
+  14,
+  14
+ ],
+ "lamp-cv06-empty": [
+  922.6,
+  426,
+  14,
+  14
+ ],
+ "btn-cv06-empty": [
+  830,
+  446,
+  173,
+  44
+ ],
+ "lamp-estop": [
+  832,
+  550,
+  20,
+  20
+ ]
+}

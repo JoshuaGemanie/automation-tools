@@ -1,0 +1,23 @@
+# Delta UC-ET010/020/030-24B: 40-pin MIL I/O cable (1 / 2 / 3 m) between an AS MIL card and a UB-10 board.
+# One symbol for all three lengths; the part (QET_Automation library/parts.csv) gives the length.
+brand: Delta
+model: I/O cable MIL 40-pin
+order_no: UC-ET0x0-24B
+key: mil40_cable
+names: {en: "Delta MIL 40-pin I/O cable", fr: "Delta cable E/S MIL 40 points", de: "Delta MIL-E/A-Kabel 40-polig"}
+description: "I/O cable 40-pin MIL, AS card to UB-10 board"
+supply: ""
+source: "Delta AS Series Module Manual 2.4.16 / 2.4.17: UC-ET010-24B (1 m), UC-ET020-24B (2 m), UC-ET030-24B (3 m)"
+unverified: false
+category: io
+layout: box
+catalogue: {letter_code: W, default_function: I/O cable}
+blocks:
+  - id: ''
+    edge: w
+    pins:
+      - {name: '1', label: '1'}
+  - id: ''
+    edge: e
+    pins:
+      - {name: '2', label: '2'}

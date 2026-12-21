@@ -1,0 +1,42 @@
+{
+ "Data Display > Time Display": {
+  "Style": [
+   "Standard",
+   "Raised",
+   "Sunken",
+   "Transparent"
+  ]
+ },
+ "Button > Momentary": {
+  "Style": [
+   "Standard",
+   "Raised",
+   "Round",
+   "Invisible"
+  ]
+ },
+ "Graphic > State Graphic": {
+  "Data Type": [
+   "Bit",
+   "Word",
+   "LSB",
+   "LSB (Support State 0)"
+  ]
+ },
+ "Data Display > Numeric Display": {
+  "Style": [
+   "Standard",
+   "Raised",
+   "Sunken",
+   "Transparent"
+  ]
+ },
+ "Button > Goto Screen": {
+  "Style": [
+   "Standard",
+   "Raised",
+   "Round",
+   "Invisible"
+  ]
+ }
+}

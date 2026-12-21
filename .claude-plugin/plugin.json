@@ -1,0 +1,13 @@
+{
+  "name": "automation-tools",
+  "description": "Delta DIADesigner/DIAScreen, QElectroTech and OIP tools: delta, atlantis and qet MCP servers, guides and agent prompt cards",
+  "author": { "name": "Joshua Gemanie" },
+  "userConfig": {
+    "plc_targets": {
+      "type": "string",
+      "title": "PLC targets",
+      "description": "name=ip:port list for the delta server. The real PLC is read only. Example: sim=127.0.0.1:10002,plc=192.168.1.5:502",
+      "default": "sim=127.0.0.1:10002"
+    }
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "name": "automation-tools",
+  "owner": { "name": "Joshua Gemanie" },
+  "plugins": [
+    { "name": "automation-tools", "source": "./", "description": "Delta PLC/HMI, QElectroTech and OIP tools for Claude" }
+  ]
+}

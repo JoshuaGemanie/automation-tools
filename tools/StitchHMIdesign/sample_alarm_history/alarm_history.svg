@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="600" viewBox="0 0 1024 600">
+<rect width="1024" height="600" fill="#f4f5f7"/>
+<rect width="1024" height="48" fill="#f8f9fb"/><rect y="47" width="1024" height="1" fill="#c3c5d7"/>
+<text x="16" y="31" font-family="Inter, sans-serif" font-size="20" font-weight="700" fill="#191c1e" >MPACT Silo</text>
+<rect x="141" y="12" width="1" height="24" fill="#c3c5d7"/>
+<text x="154" y="29" font-family="Inter, sans-serif" font-size="18" font-weight="600" fill="#003fb1" >Alarm History</text>
+<rect x="287.5" y="11.5" width="85" height="24" rx="4" fill="#edeef0" stroke="#c3c5d7"/><circle cx="301" cy="23.5" r="5" fill="#16a34a"/>
+<text x="314" y="27.5" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700" fill="#191c1e" letter-spacing="0.55">LOADING</text>
+<text x="940" y="29" font-family="JetBrains Mono, monospace" font-size="14" font-weight="500" fill="#191c1e" >14:32:05</text>
+<rect x="804" y="48" width="220" height="552" fill="#edeef0"/><rect x="804" y="48" width="1" height="552" fill="#c3c5d7"/>
+<rect x="16.5" y="64.5" width="771" height="461" rx="4" fill="#fff" stroke="#c3c5d7"/>
+<text x="29" y="95" font-family="Inter, sans-serif" font-size="18" font-weight="600" fill="#191c1e" >Alarm History</text>
+<text x="775" y="92" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700" fill="#555f6d" text-anchor="end" letter-spacing="0.55">LAST 7 DAYS</text>
+<rect x="29.5" y="107.5" width="745" height="405" rx="2" fill="#fff" stroke="#edeef0"/><rect x="30" y="108" width="744" height="36" fill="#f8f9fb"/><rect x="30" y="143" width="744" height="1" fill="#edeef0"/>
+<text x="38" y="130" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700" fill="#555f6d" letter-spacing="0.55">TIME</text>
+<text x="126" y="130" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700" fill="#555f6d" letter-spacing="0.55">DATE</text>
+<text x="226" y="130" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700" fill="#555f6d" letter-spacing="0.55">MESSAGE</text>
+<text x="670" y="130" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700" fill="#555f6d" letter-spacing="0.55">STATE</text>
+<rect x="30" y="183" width="744" height="1" fill="#edeef0"/>
+<text x="38" y="168" font-family="JetBrains Mono, monospace" font-size="12" font-weight="400" fill="#191c1e" >14:21:07</text>
+<text x="126" y="168" font-family="JetBrains Mono, monospace" font-size="12" font-weight="400" fill="#191c1e" >15 Dec 2026</text>
+<text x="226" y="168" font-family="JetBrains Mono, monospace" font-size="12" font-weight="400" fill="#191c1e" >High level - Silo 1</text>
+<text x="670" y="168" font-family="JetBrains Mono, monospace" font-size="12" font-weight="700" fill="#dc2626" >ACTIVE</text>
+<rect x="30" y="223" width="744" height="1" fill="#edeef0"/>
+<text x="38" y="208" font-family="JetBrains Mono, monospace" font-size="12" font-weight="400" fill="#191c1e" >13:58:40</text>
+<text x="126" y="208" font-family="JetBrains Mono, monospace" font-size="12" font-weight="400" fill="#191c1e" >15 Dec 2026</text>
+<text x="226" y="208" font-family="JetBrains Mono, monospace" font-size="12" font-weight="400" fill="#191c1e" >Fill valve fault - Silo 2</text>
+<text x="670" y="208" font-family="JetBrains Mono, monospace" font-size="12" font-weight="700" fill="#003fb1" >ACK'D</text>
+<rect x="30" y="263" width="744" height="1" fill="#edeef0"/>
+<text x="38" y="248" font-family="JetBrains Mono, monospace" font-size="12" font-weight="400" fill="#191c1e" >11:12:33</text>
+<text x="126" y="248" font-family="JetBrains Mono, monospace" font-size="12" font-weight="400" fill="#191c1e" >15 Dec 2026</text>
+<text x="226" y="248" font-family="JetBrains Mono, monospace" font-size="12" font-weight="400" fill="#191c1e" >Vent fan overload</text>
+<text x="670" y="248" font-family="JetBrains Mono, monospace" font-size="12" font-weight="700" fill="#555f6d" >CLEARED</text>
+<rect x="30" y="303" width="744" height="1" fill="#edeef0"/>
+<text x="38" y="288" font-family="JetBrains Mono, monospace" font-size="12" font-weight="400" fill="#191c1e" >09:47:02</text>
+<text x="126" y="288" font-family="JetBrains Mono, monospace" font-size="12" font-weight="400" fill="#191c1e" >15 Dec 2026</text>
+<text x="226" y="288" font-family="JetBrains Mono, monospace" font-size="12" font-weight="400" fill="#191c1e" >Low air pressure</text>
+<text x="670" y="288" font-family="JetBrains Mono, monospace" font-size="12" font-weight="700" fill="#555f6d" >CLEARED</text>
+<rect x="30" y="343" width="744" height="1" fill="#edeef0"/>
+<text x="38" y="328" font-family="JetBrains Mono, monospace" font-size="12" font-weight="400" fill="#191c1e" >06:30:15</text>
+<text x="126" y="328" font-family="JetBrains Mono, monospace" font-size="12" font-weight="400" fill="#191c1e" >15 Dec 2026</text>
+<text x="226" y="328" font-family="JetBrains Mono, monospace" font-size="12" font-weight="400" fill="#191c1e" >Level probe signal lost - Silo 3</text>
+<text x="670" y="328" font-family="JetBrains Mono, monospace" font-size="12" font-weight="700" fill="#555f6d" >CLEARED</text>
+<rect x="30" y="383" width="744" height="1" fill="#edeef0"/>
+<text x="38" y="368" font-family="JetBrains Mono, monospace" font-size="12" font-weight="400" fill="#191c1e" >22:05:51</text>
+<text x="126" y="368" font-family="JetBrains Mono, monospace" font-size="12" font-weight="400" fill="#191c1e" >14 Dec 2026</text>
+<text x="226" y="368" font-family="JetBrains Mono, monospace" font-size="12" font-weight="400" fill="#191c1e" >Fill valve fault - Silo 1</text>
+<text x="670" y="368" font-family="JetBrains Mono, monospace" font-size="12" font-weight="700" fill="#555f6d" >CLEARED</text>
+<rect x="30" y="423" width="744" height="1" fill="#edeef0"/>
+<text x="38" y="408" font-family="JetBrains Mono, monospace" font-size="12" font-weight="400" fill="#191c1e" >17:44:19</text>
+<text x="126" y="408" font-family="JetBrains Mono, monospace" font-size="12" font-weight="400" fill="#191c1e" >14 Dec 2026</text>
+<text x="226" y="408" font-family="JetBrains Mono, monospace" font-size="12" font-weight="400" fill="#191c1e" >High level - Silo 2</text>
+<text x="670" y="408" font-family="JetBrains Mono, monospace" font-size="12" font-weight="700" fill="#555f6d" >CLEARED</text>
+<rect x="30" y="463" width="744" height="1" fill="#edeef0"/>
+<text x="38" y="448" font-family="JetBrains Mono, monospace" font-size="12" font-weight="400" fill="#191c1e" >08:03:28</text>
+<text x="126" y="448" font-family="JetBrains Mono, monospace" font-size="12" font-weight="400" fill="#191c1e" >14 Dec 2026</text>
+<text x="226" y="448" font-family="JetBrains Mono, monospace" font-size="12" font-weight="400" fill="#191c1e" >Emergency stop pressed</text>
+<text x="670" y="448" font-family="JetBrains Mono, monospace" font-size="12" font-weight="700" fill="#555f6d" >CLEARED</text>
+<rect x="30" y="503" width="744" height="1" fill="#edeef0"/>
+<text x="38" y="488" font-family="JetBrains Mono, monospace" font-size="12" font-weight="400" fill="#191c1e" >19:36:44</text>
+<text x="126" y="488" font-family="JetBrains Mono, monospace" font-size="12" font-weight="400" fill="#191c1e" >13 Dec 2026</text>
+<text x="226" y="488" font-family="JetBrains Mono, monospace" font-size="12" font-weight="400" fill="#191c1e" >Vent fan overload</text>
+<text x="670" y="488" font-family="JetBrains Mono, monospace" font-size="12" font-weight="700" fill="#555f6d" >CLEARED</text>
+<rect x="16" y="536" width="172" height="48" rx="4" fill="#003fb1"/><text x="102" y="565" font-family="JetBrains Mono, monospace" font-size="14" font-weight="700" fill="#fff" text-anchor="middle">ALARMS</text>
+<rect x="200.5" y="536.5" width="141" height="47" rx="4" fill="#fff" stroke="#737686"/><text x="271" y="565" font-family="JetBrains Mono, monospace" font-size="14" font-weight="700" fill="#191c1e" text-anchor="middle">PREV</text>
+<rect x="354.5" y="536.5" width="141" height="47" rx="4" fill="#fff" stroke="#737686"/><text x="425" y="565" font-family="JetBrains Mono, monospace" font-size="14" font-weight="700" fill="#191c1e" text-anchor="middle">NEXT</text>
+<text x="510" y="564" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="400" fill="#555f6d" >Showing 1-9 of 42 events</text>
+<text x="861" y="89" font-family="Inter, sans-serif" font-size="15" font-weight="600" fill="#191c1e" >Silo Loading</text><rect x="821" y="68" width="32" height="32" rx="4" fill="#003fb1"/>
+<text x="851" y="141" font-family="JetBrains Mono, monospace" font-size="14" font-weight="500" fill="#191c1e" >Home</text>
+<text x="851" y="185" font-family="JetBrains Mono, monospace" font-size="14" font-weight="500" fill="#191c1e" >Material</text>
+<text x="851" y="229" font-family="JetBrains Mono, monospace" font-size="14" font-weight="500" fill="#191c1e" >Fill Setpoint</text>
+<text x="851" y="273" font-family="JetBrains Mono, monospace" font-size="14" font-weight="500" fill="#191c1e" >Valve Position</text>
+<rect x="817" y="292" width="195" height="40" rx="4" fill="#1a56db"/><rect x="1008" y="292" width="4" height="40" fill="#003fb1"/><circle cx="978" cy="312" r="6" fill="#dc2626"/><circle cx="994" cy="312" r="6" fill="#c3c5d7"/>
+<text x="851" y="317" font-family="JetBrains Mono, monospace" font-size="14" font-weight="500" fill="#d4dcff" >Alarms</text>
+<rect x="817.5" y="538.5" width="194" height="49" rx="4" fill="#fff" stroke="#c3c5d7"/><circle cx="836" cy="563" r="10" fill="#16a34a"/><text x="854" y="558" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700" fill="#555f6d" letter-spacing="0.55">E-STOP</text><text x="854" y="575" font-family="JetBrains Mono, monospace" font-size="14" font-weight="700" fill="#191c1e" >OK · HARDWIRED</text>
+</svg>

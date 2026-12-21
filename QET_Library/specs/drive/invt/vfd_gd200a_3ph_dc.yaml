@@ -1,0 +1,91 @@
+# INVT GD200A drive 3-phase 37-500 kW (QET_Library drive spec, 2026-11-20).
+# Terminals: INVT GD200A manual 4.3.1-4.3.5 (user's GD200.pdf): main circuit figures 4-6..4-8 and table p. 5, control circuit figures 4-19..4-21 and table p. 8-9.
+# 37 kW and up (037G/045P and higher): P1 (+) for the DC reactor (bridged as delivered), (+) (-) for a braking unit; no PB. A1 A2 (optional control supply) not drawn.
+# Power and RS-485 pins carry the names qet expand wires (R/L1 .. W/T3, PE.1 PE.2, SG+ SG- SGND), labelled
+# as INVT prints them; all other pins keep INVT's names. Blocks have no id: no group names on the symbol.
+brand: INVT
+model: "GD200A 3~ DC"
+order_no: "GD200A-037G..500G-4"
+key: vfd_gd200a_3ph_dc
+names:
+  en: "INVT GD200A drive 3-phase 37-500 kW"
+  fr: "INVT GD200A drive 3-phase 37-500 kW"
+  de: "INVT GD200A drive 3-phase 37-500 kW"
+description: "INVT GD200A AC drive 37-500 kW, 3-phase input, motor output, DC reactor / braking unit P1 (+) (-), S1-S8 HDI, AI2 AI3, AO1 AO2, Y1 HDO, relays RO1 RO2, RS-485"
+supply: 3x400VAC
+source: "INVT GD200A manual 4.3.1-4.3.5 (user's GD200.pdf): main circuit figures 4-6..4-8 and table p. 5, control circuit figures 4-19..4-21 and table p. 8-9"
+unverified: false
+category: drive
+layout: box
+catalogue: {default_function: Variable speed drive, letter_code: T, device: gd200a, bridges: PE.1-PE.2}
+blocks:
+  - id: ''
+    edge: n
+    pins:
+      - {name: "R/L1", label: "R"}
+      - {name: "S/L2", label: "S"}
+      - {name: "T/L3", label: "T"}
+      - {name: "PE.1", label: "PE"}
+  - id: ''
+    edge: n
+    pins:
+      - {name: "P1"}
+      - {name: "+", label: "(+)"}
+      - {name: "-", label: "(-)"}
+  - id: ''
+    edge: n
+    pins:
+      - {name: "S1"}
+      - {name: "S2"}
+      - {name: "S3"}
+      - {name: "S4"}
+      - {name: "S5"}
+      - {name: "S6"}
+      - {name: "S7"}
+      - {name: "S8"}
+      - {name: "HDI"}
+      - {name: "COM"}
+      - {name: "COM.2", label: "COM"}
+      - {name: "+24V"}
+      - {name: "PW"}
+  - id: ''
+    edge: n
+    pins:
+      - {name: "+10V"}
+      - {name: "AI2"}
+      - {name: "AI3"}
+      - {name: "GND"}
+  - id: ''
+    edge: s
+    pins:
+      - {name: "U/T1", label: "U"}
+      - {name: "V/T2", label: "V"}
+      - {name: "W/T3", label: "W"}
+      - {name: "PE.2", label: "PE"}
+  - id: ''
+    edge: s
+    pins:
+      - {name: "AO1"}
+      - {name: "AO2"}
+      - {name: "GND.2", label: "GND"}
+  - id: ''
+    edge: s
+    pins:
+      - {name: "Y1"}
+      - {name: "HDO"}
+      - {name: "CME"}
+  - id: ''
+    edge: s
+    pins:
+      - {name: "RO1A"}
+      - {name: "RO1B"}
+      - {name: "RO1C"}
+      - {name: "RO2A"}
+      - {name: "RO2B"}
+      - {name: "RO2C"}
+  - id: ''
+    edge: e
+    pins:
+      - {name: "SG+", label: "485+"}
+      - {name: "SG-", label: "485-"}
+      - {name: "SGND", label: "GND"}

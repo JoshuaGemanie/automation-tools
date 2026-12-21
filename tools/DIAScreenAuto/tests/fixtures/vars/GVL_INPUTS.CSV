@@ -1,0 +1,11 @@
+Class,Identifiers,Address,Type,Initial Value,Comment
+VAR,i_xStart,X0.1,BOOL,,
+VAR,i_xStop,X0.2,BOOL,,
+VAR,i_xEstop,X0.0,BOOL,,
+VAR,i_xVFD1Fault,X0.3,BOOL,,
+VAR,i_xVFD2Fault,X0.4,BOOL,,
+VAR,i_xConveyor1IN,X0.5,BOOL,,
+VAR,i_xConveyor1OUT,X0.6,BOOL,,
+VAR,i_xConveyor2OUT,X0.8,BOOL,,
+VAR,i_xAuto_Man,X0.9,BOOL,,
+VAR,i_xConveyor2IN,X0.7,BOOL,,

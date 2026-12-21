@@ -1,0 +1,41 @@
+# Delta AS02ADH-A high-speed analog input card: the card's two columns of 10 terminals, top to bottom.
+# '•' on the card = no connection (NC.n); the earth symbol = FE.
+brand: Delta
+model: 2 AI high speed
+order_no: AS02ADH-A
+key: io_as02adh_a
+names: {en: "Delta AS02ADH-A (2 AI high speed)", fr: "Delta AS02ADH-A (2 EA rapides)", de: "Delta AS02ADH-A (2 AE schnell)"}
+description: "2 AI high speed, 16 bit, 0-10 V / 4-20 mA, 2 trigger inputs"
+supply: 24VDC
+source: "Delta AS Series Module Manual 15.2.3 Arrangement of Terminals; terminal order from the user's picture of the card 2026-11-20"
+unverified: false
+category: io
+layout: box
+catalogue: {default_function: PLC I/O module, device: as228r}
+blocks:
+  - id: ''
+    edge: w
+    pins:
+      - {name: 'S/S.1', label: 'S/S'}
+      - {name: 'S/S.2', label: 'S/S'}
+      - {name: 'NC.1', label: '•'}
+      - {name: 'V1+', label: 'V1+'}
+      - {name: 'I1+', label: 'I1+'}
+      - {name: 'SLD.1', label: 'SLD'}
+      - {name: 'V2+', label: 'V2+'}
+      - {name: 'I2+', label: 'I2+'}
+      - {name: 'NC.3', label: '•'}
+      - {name: 'FE', label: 'FE'}
+  - id: ''
+    edge: e
+    pins:
+      - {name: 'X0.0', label: 'X0.0'}
+      - {name: 'X0.1', label: 'X0.1'}
+      - {name: 'NC.2', label: '•'}
+      - {name: 'AG1', label: 'AG1'}
+      - {name: 'VI1-', label: 'VI1-'}
+      - {name: 'SLD.2', label: 'SLD'}
+      - {name: 'AG2', label: 'AG2'}
+      - {name: 'VI2-', label: 'VI2-'}
+      - {name: '24V', label: '24V'}
+      - {name: '0V', label: '0V'}

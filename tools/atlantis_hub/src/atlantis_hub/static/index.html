@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Signal list</title>
+<style>
+  :root { --ink:#1d2433; --muted:#667085; --line:#e4e7ec; --bg:#f7f8fa; --card:#fff; --accent:#1f4fd1;
+          --ok:#13795b; --okbg:#e6f4ee; --bad:#b42318; --badbg:#fdecea; --warnbg:#fff6e0; --warn:#8a5a00; }
+  * { box-sizing: border-box; }
+  body { margin:0; font:14px/1.45 "Segoe UI", system-ui, sans-serif; color:var(--ink); background:var(--bg); }
+  header { padding:16px 24px 10px; background:var(--card); border-bottom:1px solid var(--line); position:sticky; top:0; z-index:2; }
+  h1 { font-size:18px; margin:0 0 4px; }
+  .meta { color:var(--muted); font-size:12.5px; }
+  .meta b { color:var(--ink); font-weight:600; }
+  .notes div { margin-top:6px; padding:6px 10px; border-radius:6px; background:var(--warnbg); color:var(--warn); font-size:13px; }
+  .bar { display:flex; gap:14px; align-items:center; margin-top:10px; flex-wrap:wrap; }
+  input[type=search] { width:320px; padding:7px 10px; border:1px solid var(--line); border-radius:6px; font:inherit; }
+  label { display:flex; gap:6px; align-items:center; cursor:pointer; user-select:none; }
+  button { font:inherit; padding:6px 12px; border:1px solid var(--line); background:var(--card); border-radius:6px; cursor:pointer; }
+  .pill { display:inline-block; padding:1px 8px; border-radius:10px; font-size:12px; }
+  .live-ok { background:var(--okbg); color:var(--ok); }
+  .live-down { background:var(--badbg); color:var(--bad); }
+  .counts { color:var(--muted); }
+  main { padding:16px 24px 40px; }
+  table { width:100%; border-collapse:collapse; background:var(--card); border:1px solid var(--line); }
+  th, td { text-align:left; padding:6px 10px; border-bottom:1px solid var(--line); vertical-align:top; }
+  th { font-size:12px; color:var(--muted); font-weight:600; background:#fbfbfc; position:sticky; top:var(--head,120px); }
+  td.mono, .mono { font-family: Consolas, "Cascadia Mono", monospace; font-size:13px; }
+  td.c { text-align:center; }
+  .yes { color:var(--ok); } .no { color:var(--muted); }
+  .prob { display:inline-block; margin:0 4px 2px 0; padding:0 6px; border-radius:4px; background:var(--badbg); color:var(--bad); font-size:12px; }
+  .hmi { color:var(--muted); font-size:12.5px; }
+  .live-on { display:inline-block; min-width:34px; text-align:center; border-radius:4px; background:var(--okbg); color:var(--ok); font-weight:600; }
+  .live-off { color:var(--muted); }
+  tr.has-prob td:first-child { box-shadow: inset 3px 0 0 var(--bad); }
+  h2 { font-size:15px; margin:26px 0 8px; }
+  .empty { padding:18px; color:var(--muted); }
+</style>
+</head>
+<body>
+<header>
+  <h1>Signal list <span class="meta">read only</span></h1>
+  <div class="meta" id="sources">loading…</div>
+  <div class="notes" id="notes"></div>
+  <div class="bar">
+    <input type="search" id="q" placeholder="Filter: tag, address, comment, screen…" autofocus>
+    <label><input type="checkbox" id="probOnly"> Problems only</label>
+    <button id="reload" title="Read the files again">Reload files</button>
+    <span id="live" class="pill">simulator: …</span>
+    <span class="counts" id="counts"></span>
+  </div>
+</header>
+<main>
+  <table>
+    <thead><tr>
+      <th>Address</th><th>Tag</th><th>Type</th><th>Comment</th><th>Project</th><th>CSV</th>
+      <th>HMI uses</th><th>Drawing</th><th>Live</th><th>Problems</th>
+    </tr></thead>
+    <tbody id="rows"></tbody>
+  </table>
+  <h2 id="orphTitle">HMI elements with no tag</h2>
+  <table>
+    <thead><tr><th>Screen</th><th>Element</th><th>Key</th><th>Refers to</th><th>Problem</th></tr></thead>
+    <tbody id="orphans"></tbody>
+  </table>
+</main>
+<script>
+const PROBLEM_TEXT = {
+  csv_only: "in CSV, not in project", project_only: "in project, not in CSVs", address_differs: "address differs",
+  type_differs: "type differs", hmi_writes_non_hmi: "HMI writes a non-hmi_ tag", hmi_tag_unused: "no screen uses it",
+  shared_address: "two tags on one address", hmi_unknown_address: "address no tag has", hmi_unknown_tag: "tag name not in list"
+};
+let data = null, live = {};
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+
+function hmiText(r) {
+  const one = h => `${h.screen}:${esc(h.screen_name)} #${h.element} ${h.key === "WriteVar" ? "writes" : "reads"}` +
+                   (h.by === "name" ? " (by name)" : "");
+  if (r.hmi.length > 3)
+    return r.hmi.slice(0, 2).map(one).join("<br>") +
+      `<br><details><summary>+${r.hmi.length - 2} more</summary>${r.hmi.slice(2).map(one).join("<br>")}</details>`;
+  return r.hmi.map(h => `${h.screen}:${esc(h.screen_name)} #${h.element} ${h.key === "WriteVar" ? "writes" : "reads"}` +
+                       (h.by === "name" ? " (by name)" : "")).join("<br>");
+}
+function liveText(r) {
+  if (!(r.tag in live)) return '<span class="live-off">—</span>';
+  const v = live[r.tag];
+  if (v === true) return '<span class="live-on">ON</span>';
+  if (v === false) return '<span class="live-off">off</span>';
+  if (v === null || v === undefined) return '<span class="live-off">—</span>';
+  return `<span class="mono">${esc(typeof v === "number" && !Number.isInteger(v) ? v.toFixed(2) : v)}</span>`;
+}
+function render() {
+  if (!data) return;
+  const q = $("q").value.trim().toLowerCase(), only = $("probOnly").checked;
+  const rows = data.rows.filter(r => (!only || r.problems.length) &&
+    (!q || [r.address, r.tag, r.type, r.comment, r.csv_file, r.table, r.qet && r.qet.device,
+            ...r.hmi.map(h => h.screen_name)].join(" ").toLowerCase().includes(q)));
+  rows.sort((a, b) => (a.address || "~").localeCompare(b.address || "~", undefined, {numeric: true}) || a.tag.localeCompare(b.tag));
+  $("rows").innerHTML = rows.map(r => `<tr class="${r.problems.length ? "has-prob" : ""}">
+    <td class="mono">${esc(r.address) || '<span class="no">none</span>'}</td>
+    <td class="mono">${esc(r.tag)}</td><td>${esc(r.type)}</td><td>${esc(r.comment)}</td>
+    <td class="c">${r.in_project ? '<span class="yes">✓</span>' : '<span class="no">–</span>'}</td>
+    <td>${r.csv_file ? esc(r.csv_file) : '<span class="no">–</span>'}</td>
+    <td class="hmi">${hmiText(r)}</td>
+    <td>${r.qet ? esc(r.qet.device + " " + r.qet.function) : ""}</td>
+    <td data-tag="${esc(r.tag)}">${liveText(r)}</td>
+    <td>${r.problems.map(p => `<span class="prob">${esc(PROBLEM_TEXT[p] || p)}</span>`).join("")}</td></tr>`).join("")
+    || '<tr><td colspan="10" class="empty">No signals match.</td></tr>';
+  const nprob = data.rows.filter(r => r.problems.length).length;
+  $("counts").textContent = `${rows.length} of ${data.rows.length} signals · ${nprob} with problems · ${data.hmi_orphans.length} HMI elements with no tag`;
+  const orph = data.hmi_orphans.filter(o => !q || [o.ref, o.screen_name].join(" ").toLowerCase().includes(q));
+  $("orphans").innerHTML = orph.map(o => `<tr><td>${o.screen} ${esc(o.screen_name)}</td><td>#${o.element} ${esc(o.kind)}</td>
+    <td>${esc(o.key)}</td><td class="mono">${esc(o.ref)}</td><td><span class="prob">${esc(PROBLEM_TEXT[o.problem] || o.problem)}</span></td></tr>`).join("")
+    || '<tr><td colspan="5" class="empty">None.</td></tr>';
+}
+function updateLiveCells() {
+  document.querySelectorAll("td[data-tag]").forEach(td => {
+    const r = data.rows.find(x => x.tag === td.dataset.tag);
+    if (r) td.innerHTML = liveText(r);
+  });
+}
+async function load(reload) {
+  const r = await fetch("/api/signals" + (reload ? "?reload=1" : ""));
+  data = await r.json();
+  $("sources").innerHTML = data.sources.map(s => `<b>${esc(s.name)}</b> ${esc(s.path)} <span>(read ${esc(s.read_at.slice(11))})</span>`).join(" · ") || "no sources";
+  $("notes").innerHTML = data.notes.map(n => `<div>${esc(n)}</div>`).join("");
+  document.documentElement.style.setProperty("--head", document.querySelector("header").offsetHeight + "px");
+  render();
+}
+async function poll() {
+  try {
+    const d = await (await fetch("/api/live")).json();
+    live = d.values;
+    $("live").className = "pill " + (d.ok ? "live-ok" : "live-down");
+    $("live").textContent = d.ok ? `simulator live · ${d.read_at.slice(11)}` : "simulator not reachable";
+    if (data) updateLiveCells();
+  } catch (e) {
+    $("live").className = "pill live-down"; $("live").textContent = "page server stopped";
+  }
+  setTimeout(poll, 1000);
+}
+$("q").addEventListener("input", render);
+$("probOnly").addEventListener("change", render);
+$("reload").addEventListener("click", () => load(true));
+const params = new URLSearchParams(location.search);
+if (params.get("q")) $("q").value = params.get("q");
+if (params.get("problems")) $("probOnly").checked = true;
+load(false).then(poll);
+</script>
+</body>
+</html>

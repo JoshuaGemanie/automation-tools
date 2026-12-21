@@ -1,0 +1,22 @@
+{
+  "mcpServers": {
+    "delta": {
+      "command": "python",
+      "args": ["${CLAUDE_PLUGIN_ROOT}/servers/run.py", "delta"],
+      "env": { "DELTA_TARGETS": "${user_config.plc_targets}" }
+    },
+    "atlantis": {
+      "command": "python",
+      "args": ["${CLAUDE_PLUGIN_ROOT}/servers/run.py", "atlantis"],
+      "env": { "DELTA_TARGETS": "${user_config.plc_targets}" }
+    },
+    "qet": {
+      "command": "python",
+      "args": ["${CLAUDE_PLUGIN_ROOT}/servers/run.py", "qet"]
+    },
+    "oip": {
+      "type": "http",
+      "url": "http://127.0.0.1:5189/mcp"
+    }
+  }
+}

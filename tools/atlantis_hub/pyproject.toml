@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "atlantis-hub"
+version = "0.1.0"
+description = "One signal list joining DIADesigner tags, import CSVs, DIAScreen HMI, live PLC values and QET I/O"
+requires-python = ">=3.11"
+dependencies = ["delta-mcp", "Pillow"]
+
+[project.optional-dependencies]
+dev = ["pytest", "pytest-asyncio"]
+
+[project.scripts]
+atlantis-mcp = "atlantis_hub.server:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+atlantis_hub = ["static/*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"

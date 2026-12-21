@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"/><title>Bagger Feed Conveyor</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@400,0..1&display=swap" rel="stylesheet"/>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{width:1024px;height:600px;overflow:hidden;background:#F4F5F7;font-family:Inter,sans-serif;color:#191C1E;display:flex;flex-direction:column}
+.mono{font-family:'JetBrains Mono',monospace}
+.ms{font-family:'Material Symbols Outlined';font-size:20px;line-height:1;color:#555F6D;font-weight:400}
+button{font-family:inherit;border:none;background:none;cursor:pointer}
+header{height:48px;flex-shrink:0;background:#F8F9FB;border-bottom:1px solid #C3C5D7;display:flex;align-items:center;justify-content:space-between;padding:0 16px}
+.hl{display:flex;align-items:center;gap:16px}
+.title{font-size:20px;font-weight:700}
+.vdiv{width:0;height:24px;border-left:1px solid #C3C5D7}
+.page{font-size:18px;font-weight:600;color:#003FB1}
+.hr{display:flex;align-items:center;gap:16px}
+.seg{display:flex;background:#EDEEF0;border:1px solid #C3C5D7;border-radius:2px;padding:2px;gap:2px}
+.seg button{height:38px;min-width:92px;font-size:14px;font-weight:700;letter-spacing:.05em;padding:0 12px;color:#434654;border-radius:2px;font-family:'JetBrains Mono',monospace;display:flex;align-items:center;justify-content:center;gap:6px}
+.seg button .ms{font-size:18px;color:inherit}
+.seg button.on{background:#003FB1;color:#fff}
+.clock{display:flex;align-items:center;gap:6px;font-size:13px;font-weight:700;color:#555F6D}
+.wrap{flex:1;display:flex;overflow:hidden}
+main{flex:1;padding:16px;display:flex;gap:16px;overflow:hidden}
+.card{background:#fff;border:1px solid #C3C5D7;padding:12px 16px;display:flex;flex-direction:column;gap:8px}
+.ch{display:flex;justify-content:space-between;align-items:center}
+.ct{font-size:18px;font-weight:600}
+.sub{font-size:12px;color:#555F6D;letter-spacing:.05em}
+.lbl{font-size:11px;font-weight:500;color:#555F6D;letter-spacing:.05em;text-transform:uppercase;display:block}
+.lamp{width:16px;height:16px;border-radius:50%;flex-shrink:0;display:inline-block}
+.val{font:700 24px/32px 'JetBrains Mono',monospace;color:#003FB1;display:flex;align-items:baseline;gap:6px}
+.val small{font-size:14px;font-weight:500;color:#434654}
+.chip{font:700 11px/14px 'JetBrains Mono',monospace;padding:3px 8px;border-radius:2px;letter-spacing:.05em}
+.run{background:#DCFCE7;color:#166534}
+.btn2{height:48px;font-size:14px;font-weight:700;border:1px solid #737686;color:#191C1E;display:flex;align-items:center;justify-content:center;gap:6px;border-radius:2px;letter-spacing:.03em}
+.btn2 .ms{font-size:18px;color:#191C1E}
+.btnp{background:#003FB1;color:#fff;border-color:#003FB1}
+.btnp .ms{color:#fff}
+nav{width:220px;flex-shrink:0;background:#EDEEF0;border-left:1px solid #C3C5D7;display:flex;flex-direction:column}
+.sys{padding:16px;border-bottom:1px solid #C3C5D7;display:flex;gap:12px;align-items:center}
+.sq{width:32px;height:32px;background:#1A56DB;border-radius:2px;display:flex;align-items:center;justify-content:center}
+.sq .ms{color:#D4DCFF}
+.items{flex:1;padding:8px 0}
+.items button{width:100%;height:48px;display:flex;align-items:center;gap:12px;padding:0 16px;font-family:'JetBrains Mono',monospace;font-size:13px;color:#434654;text-align:left}
+.items button.on{background:#1A56DB;color:#D4DCFF;border-right:4px solid #003FB1}
+.items button.on .ms{color:#D4DCFF}
+.es{margin:12px;background:#fff;border:1px solid #C3C5D7;padding:10px 12px;display:flex;align-items:center;gap:10px}
+.n::before{content:attr(data-n)}
+</style></head>
+<body>
+<header>
+  <div class="hl"><span class="title">Line 2 Packer HMI</span><div class="vdiv"></div><span class="page">Bagger Feed Conveyor</span></div>
+  <div class="hr"><div class="seg"><button id="btn-mode-auto"><span class="ms">autorenew</span>AUTO</button><button id="btn-mode-manual" class=on><span class="ms">pan_tool</span>MANUAL</button><button id="btn-mode-wash"><span class="ms">water_drop</span>WASH</button></div>
+    <div class="clock mono"><span class="ms" style="font-size:18px">schedule</span><span class="live">14:32:05</span></div></div>
+</header>
+<div class="wrap">
+<main>
+<style>
+.vb{padding:10px 0;border-bottom:1px solid #EDEEF0}
+.big{height:64px;font-size:16px}
+.il{display:flex;align-items:center;gap:10px;height:44px;border-bottom:1px solid #EDEEF0;font-size:14px}
+</style>
+<div style="flex:1;display:flex;flex-direction:column;gap:12px">
+  <div style="display:flex;align-items:center;gap:12px">
+    <button class="btn2" id="nav-back-overview" style="width:150px;height:44px"><span class="ms">arrow_back</span>OVERVIEW</button>
+    <span class="sub mono">DEVICE 6 OF 13 · MANUAL CONTROL</span></div>
+  <section class="card" style="flex:1">
+    <div class="ch"><h3 class="ct">Bagger Feed Conveyor</h3><span style="display:flex;align-items:center;gap:8px"><span class="chip run">READY</span><span class="lamp" id="lamp-bagger-feed" style="background:#16A34A"></span></span></div>
+    <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px"><div class="vb"><span class="lbl mono">Belt Speed</span><div class="val"><span class="live">0.42</span><small>m/s</small></div></div><div class="vb"><span class="lbl mono">Motor Current</span><div class="val"><span class="live">3.1</span><small>A</small></div></div><div class="vb"><span class="lbl mono">Run Hours</span><div class="val"><span class="live">1240</span><small>h</small></div></div></div>
+    <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-top:auto"><button class="btn2 big" id="btn-bagger-feed-fwd"><span class="ms">arrow_forward</span>FWD</button><button class="btn2 big" id="btn-bagger-feed-rev"><span class="ms">arrow_back</span>REV</button>
+      <button class="btn2 big" id="btn-bagger-feed-reset"><span class="ms">restart_alt</span>RESET FAULT</button></div>
+  </section>
+</div>
+<section class="card" style="width:220px">
+  <h3 class="ct">Interlocks</h3><div class="il"><span class="lamp" id="lamp-bagger-feed-ilk-1" style="background:#16A34A"></span>Guard closed</div><div class="il"><span class="lamp" id="lamp-bagger-feed-ilk-2" style="background:#16A34A"></span>Downstream ready</div><div class="il"><span class="lamp" id="lamp-bagger-feed-ilk-3" style="background:#16A34A"></span>Drive healthy</div><div class="il"><span class="lamp" id="lamp-bagger-feed-ilk-4" style="background:#16A34A"></span>No jam detected</div>
+</section></main>
+<nav>
+  <div class="sys"><div class="sq"><span class="ms">dns</span></div><div><div style="font-weight:700;font-size:14px">Packing Line 2</div><div class="mono" style="font-size:10px;color:#737686">MALELANE</div></div></div>
+  <div class="items"><button id="nav-overview"><span class="ms">home</span>Home / Overview</button><button id="nav-recipes"><span class="ms">menu_book</span>Recipes</button><button id="nav-alarms"><span class="ms">notifications_active</span>Alarms</button></div>
+  <div class="es"><span class="lamp" id="lamp-estop" style="background:#16A34A"></span><div><span class="lbl mono">E-Stop</span><span class="mono" style="font-weight:700;font-size:13px">OK · HARDWIRED</span></div></div>
+</nav>
+</div>
+</body></html>

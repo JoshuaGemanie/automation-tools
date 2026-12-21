@@ -1,0 +1,39 @@
+  01_overview.svg
+  02_recipes.svg
+  03_alarms.svg
+  04_dev_elevator.svg
+  05_dev_infeed.svg
+  06_dev_feed_hopper.svg
+  07_dev_cleated.svg
+  08_dev_4head.svg
+  09_dev_bagger_feed.svg
+  10_dev_bagger.svg
+  11_dev_outfeed.svg
+  12_dev_scurve.svg
+  13_dev_main.svg
+  14_dev_merge.svg
+  15_dev_end.svg
+  16_dev_return.svg
+  lamp_off.svg
+  lamp_on.svg
+18 file(s) for bank 'HMI'
+Bank 'HMI': created
+    1. 01_overview.svg: imported
+    2. 02_recipes.svg: imported
+    3. 03_alarms.svg: imported
+    4. 04_dev_elevator.svg: imported
+    5. 05_dev_infeed.svg: imported
+    6. 06_dev_feed_hopper.svg: imported
+    7. 07_dev_cleated.svg: imported
+    8. 08_dev_4head.svg: imported
+    9. 09_dev_bagger_feed.svg: imported
+   10. 10_dev_bagger.svg: imported
+   11. 11_dev_outfeed.svg: imported
+   12. 12_dev_scurve.svg: imported
+   13. 13_dev_main.svg: imported
+   14. 14_dev_merge.svg: imported
+   15. 15_dev_end.svg: imported
+   16. 16_dev_return.svg: imported
+   17. lamp_off.svg: imported
+   18. lamp_on.svg: imported
+Done: 18 imported

@@ -1,0 +1,110 @@
+# Delta AS64AN02T-A: 64 DO NPN, two 40-pin MIL connectors (CN1 = words 0/1, CN2 = words 2/3, mounted turned 180 deg).
+# Terminal names: channel w.b relative to the card (Delta numbers the card as one word: bit 16w+b); commons
+# C0 on CN1, C1 on CN2; '-' rows -.n. Wired in the panel through UB-10 breakout boards (one per connector).
+brand: Delta
+model: AS64AN02T-A
+order_no: AS64AN02T-A
+key: io_as64an02t_a
+names: {en: "Delta AS64AN02T-A (64 DO NPN)", fr: "Delta AS64AN02T-A (64 DO NPN)", de: "Delta AS64AN02T-A (64 DO NPN)"}
+description: "64 DO NPN, 5-30 VDC 0.1 A, 3.2 A/COM, 2 x MIL 40-pin"
+supply: 24VDC
+source: "Delta AS Series Module Manual (AS-ModuleManual_IM) 2.4.16 Wiring AS64AM10N-A / 2.4.17 Wiring AS64AN02T-A (pin layout read from the PDF export's text positions; '-' rows placed as on the QET collection's AS32 front view, not legible in the export); checked against the drawing by the user 2026-11-20"
+unverified: true
+category: io
+layout: mil_card
+catalogue: {default_function: PLC I/O module, device: as228r}
+blocks:
+  - id: CN1
+    title: "CN1  X1 / X0"
+    edge: w
+    pins:
+      - {name: '-.1', label: '-'}
+      - {name: 'C0.1', label: 'C0'}
+      - {name: '1.15', label: '1.15'}
+      - {name: '1.13', label: '1.13'}
+      - {name: '1.11', label: '1.11'}
+      - {name: '1.9', label: '1.9'}
+      - {name: '1.7', label: '1.7'}
+      - {name: '1.5', label: '1.5'}
+      - {name: '1.3', label: '1.3'}
+      - {name: '1.1', label: '1.1'}
+      - {name: '-.3', label: '-'}
+      - {name: 'C0.3', label: 'C0'}
+      - {name: '0.15', label: '0.15'}
+      - {name: '0.13', label: '0.13'}
+      - {name: '0.11', label: '0.11'}
+      - {name: '0.9', label: '0.9'}
+      - {name: '0.7', label: '0.7'}
+      - {name: '0.5', label: '0.5'}
+      - {name: '0.3', label: '0.3'}
+      - {name: '0.1', label: '0.1'}
+  - id: CN1
+    edge: e
+    pins:
+      - {name: '-.2', label: '-'}
+      - {name: 'C0.2', label: 'C0'}
+      - {name: '1.14', label: '1.14'}
+      - {name: '1.12', label: '1.12'}
+      - {name: '1.10', label: '1.10'}
+      - {name: '1.8', label: '1.8'}
+      - {name: '1.6', label: '1.6'}
+      - {name: '1.4', label: '1.4'}
+      - {name: '1.2', label: '1.2'}
+      - {name: '1.0', label: '1.0'}
+      - {name: '-.4', label: '-'}
+      - {name: 'C0.4', label: 'C0'}
+      - {name: '0.14', label: '0.14'}
+      - {name: '0.12', label: '0.12'}
+      - {name: '0.10', label: '0.10'}
+      - {name: '0.8', label: '0.8'}
+      - {name: '0.6', label: '0.6'}
+      - {name: '0.4', label: '0.4'}
+      - {name: '0.2', label: '0.2'}
+      - {name: '0.0', label: '0.0'}
+  - id: CN2
+    title: "CN2  X2 / X3"
+    edge: w
+    pins:
+      - {name: '2.0', label: '2.0'}
+      - {name: '2.2', label: '2.2'}
+      - {name: '2.4', label: '2.4'}
+      - {name: '2.6', label: '2.6'}
+      - {name: '2.8', label: '2.8'}
+      - {name: '2.10', label: '2.10'}
+      - {name: '2.12', label: '2.12'}
+      - {name: '2.14', label: '2.14'}
+      - {name: 'C1.1', label: 'C1'}
+      - {name: '-.5', label: '-'}
+      - {name: '3.0', label: '3.0'}
+      - {name: '3.2', label: '3.2'}
+      - {name: '3.4', label: '3.4'}
+      - {name: '3.6', label: '3.6'}
+      - {name: '3.8', label: '3.8'}
+      - {name: '3.10', label: '3.10'}
+      - {name: '3.12', label: '3.12'}
+      - {name: '3.14', label: '3.14'}
+      - {name: 'C1.3', label: 'C1'}
+      - {name: '-.7', label: '-'}
+  - id: CN2
+    edge: e
+    pins:
+      - {name: '2.1', label: '2.1'}
+      - {name: '2.3', label: '2.3'}
+      - {name: '2.5', label: '2.5'}
+      - {name: '2.7', label: '2.7'}
+      - {name: '2.9', label: '2.9'}
+      - {name: '2.11', label: '2.11'}
+      - {name: '2.13', label: '2.13'}
+      - {name: '2.15', label: '2.15'}
+      - {name: 'C1.2', label: 'C1'}
+      - {name: '-.6', label: '-'}
+      - {name: '3.1', label: '3.1'}
+      - {name: '3.3', label: '3.3'}
+      - {name: '3.5', label: '3.5'}
+      - {name: '3.7', label: '3.7'}
+      - {name: '3.9', label: '3.9'}
+      - {name: '3.11', label: '3.11'}
+      - {name: '3.13', label: '3.13'}
+      - {name: '3.15', label: '3.15'}
+      - {name: 'C1.4', label: 'C1'}
+      - {name: '-.8', label: '-'}

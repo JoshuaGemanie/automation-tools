@@ -1,0 +1,59 @@
+# Delta UB-10-OT32A: output breakout board, 32 NPN. Terminals named with the AS addresses relative to the connector it is cabled to
+# (Y0.x / Y1.x = the card's words 0/1 on CN1, or 2/3 on CN2); CN = the 40-pin socket (cable UC-ET0x0-24B).
+brand: Delta
+model: Breakout board 32 DO NPN
+order_no: UB-10-OT32A
+key: ub_10_ot32a
+names: {en: "Delta UB-10-OT32A (output breakout board, 32 NPN)", fr: "Delta UB-10-OT32A (output breakout board, 32 NPN)", de: "Delta UB-10-OT32A (output breakout board, 32 NPN)"}
+description: "Breakout board 32 DO NPN 5-30 VDC 0.1 A for AS MIL cards, 40-pin"
+supply: 24VDC
+source: "Delta AS Series Module Manual 2.4.16 / 2.4.17, external terminal modules: AS terminal table (not the DVP print)"
+unverified: false
+category: io
+layout: box
+catalogue: {default_function: PLC I/O breakout board}
+blocks:
+  - id: ''
+    edge: w
+    pins:
+      - {name: 'CN', label: 'CN'}
+  - id: ''
+    edge: n
+    pins:
+      - {name: 'Y0.0', label: 'Y0.0'}
+      - {name: 'Y0.2', label: 'Y0.2'}
+      - {name: 'Y0.4', label: 'Y0.4'}
+      - {name: 'Y0.6', label: 'Y0.6'}
+      - {name: 'Y0.8', label: 'Y0.8'}
+      - {name: 'Y0.10', label: 'Y0.10'}
+      - {name: 'Y0.12', label: 'Y0.12'}
+      - {name: 'Y0.14', label: 'Y0.14'}
+      - {name: 'Y1.0', label: 'Y1.0'}
+      - {name: 'Y1.2', label: 'Y1.2'}
+      - {name: 'Y1.4', label: 'Y1.4'}
+      - {name: 'Y1.6', label: 'Y1.6'}
+      - {name: 'Y1.8', label: 'Y1.8'}
+      - {name: 'Y1.10', label: 'Y1.10'}
+      - {name: 'Y1.12', label: 'Y1.12'}
+      - {name: 'Y1.14', label: 'Y1.14'}
+  - id: ''
+    edge: s
+    pins:
+      - {name: 'Y0.1', label: 'Y0.1'}
+      - {name: 'Y0.3', label: 'Y0.3'}
+      - {name: 'Y0.5', label: 'Y0.5'}
+      - {name: 'Y0.7', label: 'Y0.7'}
+      - {name: 'Y0.9', label: 'Y0.9'}
+      - {name: 'Y0.11', label: 'Y0.11'}
+      - {name: 'Y0.13', label: 'Y0.13'}
+      - {name: 'Y0.15', label: 'Y0.15'}
+      - {name: 'Y1.1', label: 'Y1.1'}
+      - {name: 'Y1.3', label: 'Y1.3'}
+      - {name: 'Y1.5', label: 'Y1.5'}
+      - {name: 'Y1.7', label: 'Y1.7'}
+      - {name: 'Y1.9', label: 'Y1.9'}
+      - {name: 'Y1.11', label: 'Y1.11'}
+      - {name: 'Y1.13', label: 'Y1.13'}
+      - {name: 'Y1.15', label: 'Y1.15'}
+      - {name: 'C0.1', label: 'C0'}
+      - {name: 'C0.2', label: 'C0'}

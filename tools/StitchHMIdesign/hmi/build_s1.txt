@@ -1,0 +1,85 @@
+row   2: Data Display > Time Display        (921,7) 103x32  Style=Transparent
+row   3: Button > Momentary                 (611,4) 93x39  Write Address=$100.0, Style=Invisible
+row   4: Button > Momentary                 (705,4) 104x39  Write Address=$100.1, Style=Invisible
+row   5: Button > Momentary                 (810,4) 93x39  Write Address=$100.2, Style=Invisible
+row   6: Button > Goto Screen               (137,136) 31x31  Style=Invisible, Goto Screen=4 - Screen_4
+row   7: Button > Goto Screen               (96,188) 31x31  Style=Invisible, Goto Screen=5 - Screen_5
+row   8: Button > Goto Screen               (179,184) 31x31  Style=Invisible, Goto Screen=6 - Screen_6
+row   9: Button > Goto Screen               (210,175) 31x31  Style=Invisible, Goto Screen=7 - Screen_7
+row  10: Button > Goto Screen               (258,184) 31x31  Style=Invisible, Goto Screen=8 - Screen_8
+row  11: Button > Goto Screen               (225,235) 31x31  Style=Invisible, Goto Screen=9 - Screen_9
+row  12: Button > Goto Screen               (277,296) 31x31  Style=Invisible, Goto Screen=10 - Screen_10
+row  13: Button > Goto Screen               (336,363) 31x31  Style=Invisible, Goto Screen=11 - Screen_11
+row  14: Button > Goto Screen               (439,396) 31x31  Style=Invisible, Goto Screen=12 - Screen_12
+row  15: Button > Goto Screen               (421,429) 31x31  Style=Invisible, Goto Screen=13 - Screen_13
+row  16: Button > Goto Screen               (506,351) 31x31  Style=Invisible, Goto Screen=14 - Screen_14
+row  17: Button > Goto Screen               (668,341) 31x31  Style=Invisible, Goto Screen=15 - Screen_15
+row  18: Button > Goto Screen               (210,441) 31x31  Style=Invisible, Goto Screen=16 - Screen_16
+row  19: Graphic > State Graphic            (534,145) 16x16  State Counts=2, Read Address=$100.3, Data Type=Bit, tiles 16,17
+row  20: Graphic > State Graphic            (728,145) 16x16  State Counts=2, Read Address=$100.4, Data Type=Bit, tiles 16,17
+row  21: Graphic > State Graphic            (534,169) 16x16  State Counts=2, Read Address=$100.5, Data Type=Bit, tiles 16,17
+row  22: Graphic > State Graphic            (728,169) 16x16  State Counts=2, Read Address=$100.6, Data Type=Bit, tiles 16,17
+row  23: Graphic > State Graphic            (534,193) 16x16  State Counts=2, Read Address=$100.7, Data Type=Bit, tiles 16,17
+row  24: Graphic > State Graphic            (728,193) 16x16  State Counts=2, Read Address=$100.8, Data Type=Bit, tiles 16,17
+row  25: Graphic > State Graphic            (534,217) 16x16  State Counts=2, Read Address=$100.9, Data Type=Bit, tiles 16,17
+row  26: Graphic > State Graphic            (728,217) 16x16  State Counts=2, Read Address=$100.10, Data Type=Bit, tiles 16,17
+row  27: Graphic > State Graphic            (534,241) 16x16  State Counts=2, Read Address=$100.11, Data Type=Bit, tiles 16,17
+row  28: Graphic > State Graphic            (728,241) 16x16  State Counts=2, Read Address=$100.12, Data Type=Bit, tiles 16,17
+row  29: Graphic > State Graphic            (534,265) 16x16  State Counts=2, Read Address=$100.13, Data Type=Bit, tiles 16,17
+row  30: Graphic > State Graphic            (728,265) 16x16  State Counts=2, Read Address=$100.14, Data Type=Bit, tiles 16,17
+row  31: Graphic > State Graphic            (534,289) 16x16  State Counts=2, Read Address=$100.15, Data Type=Bit, tiles 16,17
+row  32: Button > Goto Screen               (805,121) 219x48  Style=Invisible, Goto Screen=1 - Screen_1
+row  33: Button > Goto Screen               (805,169) 219x48  Style=Invisible, Goto Screen=2 - Screen_2
+row  34: Button > Goto Screen               (805,217) 219x48  Style=Invisible, Goto Screen=3 - Screen_3
+row  35: Graphic > State Graphic            (830,552) 16x16  State Counts=2, Read Address=$101.0, Data Type=Bit, tiles 16,17
+then: background 01_overview.svg (tile 0) on the whole page, sent to the back
+Screen 1 - Screen_1 is already open.
+
+row   7: Goto Screen -> Goto Screen_006; set Style, Goto Screen
+row   8: Goto Screen -> Goto Screen_007; set Style, Goto Screen
+row   9: Goto Screen -> Goto Screen_008; set Style, Goto Screen
+row  10: Goto Screen -> Goto Screen_009; set Style, Goto Screen
+row  11: Goto Screen -> Goto Screen_010; set Style, Goto Screen
+row  12: Goto Screen -> Goto Screen_011; set Style, Goto Screen
+row  13: Goto Screen -> Goto Screen_012; set Style, Goto Screen
+row  14: Goto Screen -> Goto Screen_013; set Style, Goto Screen
+row  15: Goto Screen -> Goto Screen_014; set Style, Goto Screen
+row  16: Goto Screen -> Goto Screen_015; set Style, Goto Screen
+row  17: Goto Screen -> Goto Screen_016; set Style, Goto Screen
+row  18: Goto Screen -> Goto Screen_017; set Style, Goto Screen
+  bank HMI: 18 pictures, 2 state slots
+row  19: State Graphic -> State Graphic_018; set Data Type, State Counts, Read Address, pictures
+  bank HMI: 18 pictures, 2 state slots
+row  20: State Graphic -> State Graphic_019; set Data Type, State Counts, Read Address, pictures
+  bank HMI: 18 pictures, 2 state slots
+row  21: State Graphic -> State Graphic_020; set Data Type, State Counts, Read Address, pictures
+  bank HMI: 18 pictures, 2 state slots
+row  22: State Graphic -> State Graphic_021; set Data Type, State Counts, Read Address, pictures
+  bank HMI: 18 pictures, 2 state slots
+row  23: State Graphic -> State Graphic_022; set Data Type, State Counts, Read Address, pictures
+  bank HMI: 18 pictures, 2 state slots
+row  24: State Graphic -> State Graphic_023; set Data Type, State Counts, Read Address, pictures
+  bank HMI: 18 pictures, 2 state slots
+row  25: State Graphic -> State Graphic_024; set Data Type, State Counts, Read Address, pictures
+  bank HMI: 18 pictures, 2 state slots
+row  26: State Graphic -> State Graphic_025; set Data Type, State Counts, Read Address, pictures
+  bank HMI: 18 pictures, 2 state slots
+row  27: State Graphic -> State Graphic_026; set Data Type, State Counts, Read Address, pictures
+  bank HMI: 18 pictures, 2 state slots
+row  28: State Graphic -> State Graphic_027; set Data Type, State Counts, Read Address, pictures
+  bank HMI: 18 pictures, 2 state slots
+row  29: State Graphic -> State Graphic_028; set Data Type, State Counts, Read Address, pictures
+  bank HMI: 18 pictures, 2 state slots
+row  30: State Graphic -> State Graphic_029; set Data Type, State Counts, Read Address, pictures
+  bank HMI: 18 pictures, 2 state slots
+row  31: State Graphic -> State Graphic_030; set Data Type, State Counts, Read Address, pictures
+row  32: Goto Screen -> Goto Screen_031; set Style, Goto Screen
+row  33: Goto Screen -> Goto Screen_032; set Style, Goto Screen
+row  34: Goto Screen -> Goto Screen_033; set Style, Goto Screen
+  bank HMI: 18 pictures, 2 state slots
+row  35: State Graphic -> State Graphic_034; set Data Type, State Counts, Read Address, pictures
+  bank HMI: 18 pictures, 1 state slots
+  selected State Graphic_035 {}
+row background: State Graphic -> State Graphic_035; set pictures, sent to back
+
+Done: 30 element(s) built and checked.

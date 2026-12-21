@@ -1,0 +1,166 @@
+{
+ "ind-mode": null,
+ "btn-mode-auto": [
+  594.7,
+  4.5,
+  92,
+  38
+ ],
+ "btn-mode-manual": [
+  688.7,
+  4.5,
+  103.3,
+  38
+ ],
+ "btn-mode-wash": [
+  794,
+  4.5,
+  92,
+  38
+ ],
+ "clock-time": [
+  905,
+  7.5,
+  103,
+  32
+ ],
+ "nav-back-overview": [
+  16,
+  64,
+  150,
+  44
+ ],
+ "lamp-bm-healthy": [
+  441,
+  131.5,
+  20,
+  20
+ ],
+ "val-bm-step": [
+  44,
+  179,
+  72,
+  30
+ ],
+ "lamp-bm-busy": [
+  33,
+  267.5,
+  18,
+  18
+ ],
+ "lamp-bm-run": [
+  33,
+  305.5,
+  18,
+  18
+ ],
+ "lamp-bm-drop": [
+  33,
+  343.5,
+  18,
+  18
+ ],
+ "lamp-bm-fault": [
+  33,
+  381.5,
+  18,
+  18
+ ],
+ "lamp-bm-reset-ready": [
+  33,
+  419.5,
+  18,
+  18
+ ],
+ "btn-bm-test-run": [
+  33,
+  519,
+  209,
+  52
+ ],
+ "btn-bm-skip-wait": [
+  252,
+  519,
+  209,
+  52
+ ],
+ "val-bm-run-pulse": [
+  653,
+  161.5,
+  118,
+  38
+ ],
+ "val-bm-after-delay": [
+  653,
+  211.5,
+  118,
+  38
+ ],
+ "val-bm-recover-time": [
+  653,
+  261.5,
+  118,
+  38
+ ],
+ "nav-sim": null,
+ "nav-overview": [
+  805,
+  121,
+  219,
+  40
+ ],
+ "nav-alarms": [
+  805,
+  161,
+  219,
+  40
+ ],
+ "lamp-alarm-fault": [
+  980,
+  175,
+  12,
+  12
+ ],
+ "lamp-alarm-warning": [
+  996,
+  175,
+  12,
+  12
+ ],
+ "lamp-line-running": [
+  927.4,
+  218,
+  14,
+  14
+ ],
+ "btn-line-start": [
+  828,
+  238,
+  173,
+  44
+ ],
+ "btn-line-stop": [
+  828,
+  288,
+  173,
+  44
+ ],
+ "btn-line-reset": [
+  828,
+  338,
+  173,
+  44
+ ],
+ "lamp-reset-needed": [
+  828,
+  388,
+  14,
+  14
+ ],
+ "lamp-estop": [
+  830,
+  550,
+  20,
+  20
+ ]
+}

@@ -1,0 +1,74 @@
+{
+ "version": 1,
+ "items": [
+  {
+   "sel": "body > div:nth-child(2) > main:nth-child(1) > section:nth-child(1) > div:nth-child(2) > div:nth-child(20)",
+   "w": 447,
+   "h": 148
+  },
+  {
+   "sel": "#nav-dev-4st-conv",
+   "dx": -6,
+   "dy": -1
+  },
+  {
+   "sel": "#nav-dev-4station",
+   "dx": 25,
+   "dy": 13
+  },
+  {
+   "sel": "#nav-dev-singulator",
+   "dx": 21,
+   "dy": -19
+  },
+  {
+   "sel": "body > header:nth-child(1) > div:nth-child(1) > span:nth-child(1)",
+   "texts": {
+    "0": "Baobab Junction"
+   }
+  },
+  {
+   "sel": "body > div:nth-child(2) > nav:nth-child(2) > div:nth-child(1) > div:nth-child(2) > div:nth-child(2)",
+   "texts": {
+    "0": ""
+   }
+  },
+  {
+   "sel": "body > div:nth-child(2) > nav:nth-child(2) > div:nth-child(1) > div:nth-child(2) > div:nth-child(1)",
+   "dx": 1,
+   "texts": {
+    "0": "Line 2 & 3"
+   }
+  },
+  {
+   "sel": "#nav-dev-cw-feed",
+   "dx": 32,
+   "dy": -8
+  },
+  {
+   "sel": "#nav-dev-checkweigher",
+   "dx": -13,
+   "dy": 6
+  },
+  {
+   "sel": "#nav-dev-selector",
+   "dy": 5,
+   "dx": -18
+  },
+  {
+   "sel": "#nav-dev-bagmaker",
+   "dx": -47,
+   "dy": 24
+  },
+  {
+   "sel": "#nav-dev-xray",
+   "dx": 31,
+   "dy": -18
+  },
+  {
+   "sel": "#nav-dev-end",
+   "dx": 0,
+   "dy": -28
+  }
+ ]
+}

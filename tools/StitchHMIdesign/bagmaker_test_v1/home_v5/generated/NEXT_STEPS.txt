@@ -1,0 +1,3 @@
+Generated from bagmaker_test_v1/home_v5 (13 edits).
+screen.png (next to code.html) is the new mock-up; generated/background.svg the new background.
+This is DIAScreen screen 1: Generate with a .dpa to move its elements in a copy.

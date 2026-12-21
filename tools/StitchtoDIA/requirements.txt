@@ -1,0 +1,5 @@
+playwright
+pymupdf
+pillow
+pyqt5
+pytest

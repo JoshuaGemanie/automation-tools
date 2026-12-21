@@ -1,0 +1,7 @@
+Class,Identifiers,Address,Type,Initial Value,Comment
+VAR,q_xVFD1Start,Y0.2,BOOL,,
+VAR,q_xVFD2Start,Y0.4,BOOL,,
+VAR,q_xVFD1Stop,Y0.3,BOOL,,
+VAR,q_xVFD2Stop,Y0.5,BOOL,,
+VAR,q_xStartLightGreen,Y0.0,BOOL,,
+VAR,q_xStopLightRed,Y0.1,BOOL,,

@@ -1,0 +1,61 @@
+# Delta UB-10-ID32A: input breakout board, 32. Terminals named with the AS addresses relative to the connector it is cabled to
+# (X0.x / X1.x = the card's words 0/1 on CN1, or 2/3 on CN2); CN = the 40-pin socket (cable UC-ET0x0-24B).
+brand: Delta
+model: Breakout board 32 DI
+order_no: UB-10-ID32A
+key: ub_10_id32a
+names: {en: "Delta UB-10-ID32A (input breakout board, 32)", fr: "Delta UB-10-ID32A (input breakout board, 32)", de: "Delta UB-10-ID32A (input breakout board, 32)"}
+description: "Breakout board 32 DI 24 VDC for AS MIL cards, 40-pin"
+supply: 24VDC
+source: "Delta AS Series Module Manual 2.4.16 / 2.4.17, external terminal modules: AS terminal table (not the DVP print)"
+unverified: false
+category: io
+layout: box
+catalogue: {default_function: PLC I/O breakout board}
+blocks:
+  - id: ''
+    edge: w
+    pins:
+      - {name: 'CN', label: 'CN'}
+  - id: ''
+    edge: n
+    pins:
+      - {name: 'X0.0', label: 'X0.0'}
+      - {name: 'X0.2', label: 'X0.2'}
+      - {name: 'X0.4', label: 'X0.4'}
+      - {name: 'X0.6', label: 'X0.6'}
+      - {name: 'X0.8', label: 'X0.8'}
+      - {name: 'X0.10', label: 'X0.10'}
+      - {name: 'X0.12', label: 'X0.12'}
+      - {name: 'X0.14', label: 'X0.14'}
+      - {name: 'X1.0', label: 'X1.0'}
+      - {name: 'X1.2', label: 'X1.2'}
+      - {name: 'X1.4', label: 'X1.4'}
+      - {name: 'X1.6', label: 'X1.6'}
+      - {name: 'X1.8', label: 'X1.8'}
+      - {name: 'X1.10', label: 'X1.10'}
+      - {name: 'X1.12', label: 'X1.12'}
+      - {name: 'X1.14', label: 'X1.14'}
+      - {name: 'S/S.1', label: 'S/S'}
+      - {name: 'S/S.2', label: 'S/S'}
+  - id: ''
+    edge: s
+    pins:
+      - {name: 'X0.1', label: 'X0.1'}
+      - {name: 'X0.3', label: 'X0.3'}
+      - {name: 'X0.5', label: 'X0.5'}
+      - {name: 'X0.7', label: 'X0.7'}
+      - {name: 'X0.9', label: 'X0.9'}
+      - {name: 'X0.11', label: 'X0.11'}
+      - {name: 'X0.13', label: 'X0.13'}
+      - {name: 'X0.15', label: 'X0.15'}
+      - {name: 'X1.1', label: 'X1.1'}
+      - {name: 'X1.3', label: 'X1.3'}
+      - {name: 'X1.5', label: 'X1.5'}
+      - {name: 'X1.7', label: 'X1.7'}
+      - {name: 'X1.9', label: 'X1.9'}
+      - {name: 'X1.11', label: 'X1.11'}
+      - {name: 'X1.13', label: 'X1.13'}
+      - {name: 'X1.15', label: 'X1.15'}
+      - {name: 'S/S.3', label: 'S/S'}
+      - {name: 'S/S.4', label: 'S/S'}

@@ -1,0 +1,33 @@
+17 addresses (0 placeholders, 17 set by you) -> C:\Users\DELL\OneDrive - TechnoServe\Desktop\code\tools\StitchHMIdesign\hmi\svg_out\01_overview\01_overview_addresses.csv [01_overview]
+17 addresses (0 placeholders, 17 set by you) -> C:\Users\DELL\OneDrive - TechnoServe\Desktop\code\tools\StitchHMIdesign\hmi\svg_out\02_recipes\02_recipes_addresses.csv [02_recipes]
+6 addresses (0 placeholders, 6 set by you) -> C:\Users\DELL\OneDrive - TechnoServe\Desktop\code\tools\StitchHMIdesign\hmi\svg_out\03_alarms\03_alarms_addresses.csv [03_alarms]
+15 addresses (0 placeholders, 15 set by you) -> C:\Users\DELL\OneDrive - TechnoServe\Desktop\code\tools\StitchHMIdesign\hmi\svg_out\04_dev_elevator\04_dev_elevator_addresses.csv [04_dev_elevator]
+15 addresses (0 placeholders, 15 set by you) -> C:\Users\DELL\OneDrive - TechnoServe\Desktop\code\tools\StitchHMIdesign\hmi\svg_out\05_dev_infeed\05_dev_infeed_addresses.csv [05_dev_infeed]
+15 addresses (0 placeholders, 15 set by you) -> C:\Users\DELL\OneDrive - TechnoServe\Desktop\code\tools\StitchHMIdesign\hmi\svg_out\06_dev_feed_hopper\06_dev_feed_hopper_addresses.csv [06_dev_feed_hopper]
+15 addresses (0 placeholders, 15 set by you) -> C:\Users\DELL\OneDrive - TechnoServe\Desktop\code\tools\StitchHMIdesign\hmi\svg_out\07_dev_cleated\07_dev_cleated_addresses.csv [07_dev_cleated]
+15 addresses (0 placeholders, 15 set by you) -> C:\Users\DELL\OneDrive - TechnoServe\Desktop\code\tools\StitchHMIdesign\hmi\svg_out\08_dev_4head\08_dev_4head_addresses.csv [08_dev_4head]
+15 addresses (0 placeholders, 15 set by you) -> C:\Users\DELL\OneDrive - TechnoServe\Desktop\code\tools\StitchHMIdesign\hmi\svg_out\09_dev_bagger_feed\09_dev_bagger_feed_addresses.csv [09_dev_bagger_feed]
+15 addresses (0 placeholders, 15 set by you) -> C:\Users\DELL\OneDrive - TechnoServe\Desktop\code\tools\StitchHMIdesign\hmi\svg_out\10_dev_bagger\10_dev_bagger_addresses.csv [10_dev_bagger]
+15 addresses (0 placeholders, 15 set by you) -> C:\Users\DELL\OneDrive - TechnoServe\Desktop\code\tools\StitchHMIdesign\hmi\svg_out\11_dev_outfeed\11_dev_outfeed_addresses.csv [11_dev_outfeed]
+15 addresses (0 placeholders, 15 set by you) -> C:\Users\DELL\OneDrive - TechnoServe\Desktop\code\tools\StitchHMIdesign\hmi\svg_out\12_dev_scurve\12_dev_scurve_addresses.csv [12_dev_scurve]
+15 addresses (0 placeholders, 15 set by you) -> C:\Users\DELL\OneDrive - TechnoServe\Desktop\code\tools\StitchHMIdesign\hmi\svg_out\13_dev_main\13_dev_main_addresses.csv [13_dev_main]
+15 addresses (0 placeholders, 15 set by you) -> C:\Users\DELL\OneDrive - TechnoServe\Desktop\code\tools\StitchHMIdesign\hmi\svg_out\14_dev_merge\14_dev_merge_addresses.csv [14_dev_merge]
+15 addresses (0 placeholders, 15 set by you) -> C:\Users\DELL\OneDrive - TechnoServe\Desktop\code\tools\StitchHMIdesign\hmi\svg_out\15_dev_end\15_dev_end_addresses.csv [15_dev_end]
+15 addresses (0 placeholders, 15 set by you) -> C:\Users\DELL\OneDrive - TechnoServe\Desktop\code\tools\StitchHMIdesign\hmi\svg_out\16_dev_return\16_dev_return_addresses.csv [16_dev_return]
+18 pictures in the bank
+ 1 01_overview            34 rows  {'Time Display': 1, 'Momentary': 3, 'Goto Screen': 16, 'State Graphic': 14}
+ 2 02_recipes             31 rows  {'Time Display': 1, 'Momentary': 11, 'Decrement': 5, 'Numeric Display': 5, 'Increment': 5, 'Goto Screen': 3, 'State Graphic': 1}
+ 3 03_alarms              10 rows  {'Time Display': 1, 'Momentary': 5, 'Goto Screen': 3, 'State Graphic': 1}
+ 4 04_dev_elevator        20 rows  {'Time Display': 1, 'Momentary': 6, 'Goto Screen': 4, 'Numeric Display': 3, 'State Graphic': 6}
+ 5 05_dev_infeed          20 rows  {'Time Display': 1, 'Momentary': 6, 'Goto Screen': 4, 'Numeric Display': 3, 'State Graphic': 6}
+ 6 06_dev_feed_hopper     20 rows  {'Time Display': 1, 'Momentary': 6, 'Goto Screen': 4, 'Numeric Display': 3, 'State Graphic': 6}
+ 7 07_dev_cleated         20 rows  {'Time Display': 1, 'Momentary': 6, 'Goto Screen': 4, 'Numeric Display': 3, 'State Graphic': 6}
+ 8 08_dev_4head           20 rows  {'Time Display': 1, 'Momentary': 6, 'Goto Screen': 4, 'Numeric Display': 3, 'State Graphic': 6}
+ 9 09_dev_bagger_feed     20 rows  {'Time Display': 1, 'Momentary': 6, 'Goto Screen': 4, 'Numeric Display': 3, 'State Graphic': 6}
+10 10_dev_bagger          20 rows  {'Time Display': 1, 'Momentary': 6, 'Goto Screen': 4, 'Numeric Display': 3, 'State Graphic': 6}
+11 11_dev_outfeed         20 rows  {'Time Display': 1, 'Momentary': 6, 'Goto Screen': 4, 'Numeric Display': 3, 'State Graphic': 6}
+12 12_dev_scurve          20 rows  {'Time Display': 1, 'Momentary': 6, 'Goto Screen': 4, 'Numeric Display': 3, 'State Graphic': 6}
+13 13_dev_main            20 rows  {'Time Display': 1, 'Momentary': 6, 'Goto Screen': 4, 'Numeric Display': 3, 'State Graphic': 6}
+14 14_dev_merge           20 rows  {'Time Display': 1, 'Momentary': 6, 'Goto Screen': 4, 'Numeric Display': 3, 'State Graphic': 6}
+15 15_dev_end             20 rows  {'Time Display': 1, 'Momentary': 6, 'Goto Screen': 4, 'Numeric Display': 3, 'State Graphic': 6}
+16 16_dev_return          20 rows  {'Time Display': 1, 'Momentary': 6, 'Goto Screen': 4, 'Numeric Display': 3, 'State Graphic': 6}

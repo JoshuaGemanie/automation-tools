@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<title>Malelane home - example</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@400,0..1&display=swap" rel="stylesheet"/>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{width:1024px;height:600px;overflow:hidden;background:#F4F5F7;font-family:Inter,sans-serif;color:#191C1E;display:flex;flex-direction:column}
+.mono{font-family:'JetBrains Mono',monospace}
+.ms{font-family:'Material Symbols Outlined';font-size:20px;line-height:1;color:#555F6D}
+button{font-family:inherit;border:none;background:none;cursor:pointer}
+header{height:48px;flex-shrink:0;background:#F8F9FB;border-bottom:1px solid #C3C5D7;display:flex;align-items:center;justify-content:space-between;padding:0 16px}
+.hl{display:flex;align-items:center;gap:16px}
+.title{font-size:20px;font-weight:700}
+.vdiv{width:1px;height:24px;background:#C3C5D7}
+.page{font-size:18px;font-weight:600;color:#003FB1}
+.pill{display:flex;align-items:center;gap:6px;background:#E7E8EA;padding:2px 8px;border-radius:12px;font-size:11px;font-weight:500;letter-spacing:.05em}
+.lamp{border-radius:50%;flex-shrink:0;display:inline-block}
+.hr{display:flex;align-items:center;gap:16px}
+.seg{display:flex;background:#EDEEF0;border:1px solid #C3C5D7;border-radius:2px;padding:2px;gap:2px}
+.seg button{height:38px;min-width:92px;font-size:14px;font-weight:700;letter-spacing:.05em;padding:0 12px;color:#434654;border-radius:2px;font-family:'JetBrains Mono',monospace;display:flex;align-items:center;justify-content:center;gap:6px}
+.seg button .ms{font-size:18px;color:inherit}
+.seg button.on{background:#003FB1;color:#fff}
+.clock{display:flex;align-items:center;gap:6px;font-size:12px;font-weight:700;color:#555F6D}
+.wrap{flex:1;display:flex;overflow:hidden}
+main{flex:1;padding:16px;display:flex}
+.card{flex:1;background:#fff;border:1px solid #C3C5D7;padding:12px 16px;display:flex;flex-direction:column;gap:8px}
+.ch{display:flex;justify-content:space-between;align-items:center}
+.ct{font-size:18px;font-weight:600}
+.sub{font-size:12px;color:#555F6D;letter-spacing:.05em}
+.plan{position:relative;width:748px;height:416px;border:1px solid #EDEEF0}
+.plan img{width:100%;height:100%;display:block}
+.plan{width:740px;height:411px}
+.mk{position:absolute;transform:translate(-50%,-50%);width:30px;height:30px;background:#003FB1;color:#fff;font:700 13px/30px 'JetBrains Mono',monospace;text-align:center;outline:2px solid #fff;border-radius:0}
+.mk.key{background:#BA1A1A}
+.hint{display:flex;align-items:center;gap:6px;font-size:12px;color:#555F6D;letter-spacing:.05em}
+.hint .ms{font-size:18px}
+button.li{width:100%;text-align:left;font-family:Inter,sans-serif;color:#191C1E;padding:0 4px;height:22px;border-radius:0}
+.legend{position:absolute;left:44%;top:2%;width:54%;display:grid;grid-template-columns:1fr 1fr;gap:2px 14px;background:#fff;border:1px solid #C3C5D7;padding:10px 12px}
+.legend h4{grid-column:1/3;font:500 11px/14px 'JetBrains Mono',monospace;letter-spacing:.05em;color:#555F6D;text-transform:uppercase;margin-bottom:2px}
+.li{display:flex;align-items:center;gap:6px;font-size:11.5px;height:20px;white-space:nowrap}
+.li .n{width:18px;height:18px;background:#003FB1;color:#fff;font:700 10px/18px 'JetBrains Mono',monospace;text-align:center;flex-shrink:0}
+.li .n.key{background:#BA1A1A}
+.li .lamp{width:12px;height:12px;margin-left:auto}
+nav{width:220px;flex-shrink:0;background:#EDEEF0;border-left:1px solid #C3C5D7;display:flex;flex-direction:column}
+.sys{padding:16px;border-bottom:1px solid #C3C5D7;display:flex;gap:12px;align-items:center}
+.sq{width:32px;height:32px;background:#1A56DB;border-radius:2px;display:flex;align-items:center;justify-content:center}
+.sq .ms{color:#D4DCFF}
+.items{flex:1;padding:8px 0}
+.items button{width:100%;height:40px;display:flex;align-items:center;gap:12px;padding:0 16px;font-family:'JetBrains Mono',monospace;font-size:13px;color:#434654;text-align:left}
+.items button.on{background:#1A56DB;color:#D4DCFF;border-right:4px solid #003FB1}
+.items button.on .ms{color:#D4DCFF}
+.badge{margin-left:auto;background:#DC2626;color:#fff;font-size:10px;font-weight:700;padding:0 6px;border-radius:8px}
+.lbl{font-size:11px;font-weight:500;color:#555F6D;letter-spacing:.05em;text-transform:uppercase;display:block}
+.es{margin:12px;background:#fff;border:1px solid #C3C5D7;padding:10px 12px;display:flex;align-items:center;gap:10px}
+
+.plan{width:740px;height:350px}
+.legend{left:41%;top:1.5%;width:58%;padding:6px 10px;gap:1px 12px}
+.legend h4{margin-bottom:0}
+.li .n{width:16px;height:16px;line-height:16px}
+.li{font-size:10.5px;height:16px}
+.li .tag{font:500 9.5px 'JetBrains Mono',monospace;color:#737686;margin-left:auto}
+.li .lamp{margin-left:6px}
+.li .dots{display:flex;gap:3px;margin-left:6px}
+.li .dots .lamp{margin-left:0}
+.ind{margin-left:6px;font:700 9.5px/14px 'JetBrains Mono',monospace;padding:0 4px;border:1px solid #C3C5D7;border-radius:2px;color:#003FB1;background:#F4F5F7}
+.io{display:flex;gap:6px;flex-wrap:wrap}
+.chip{display:flex;align-items:center;gap:6px;background:#F8F9FB;border:1px solid #C3C5D7;border-radius:2px;padding:4px 8px;font-size:11px}
+.chip .a{font:500 9.5px 'JetBrains Mono',monospace;color:#737686}
+.chip .lamp{width:12px;height:12px}
+.legend{left:47%;width:52%}
+.selbar{display:flex;align-items:center;gap:12px;border:1px solid #C3C5D7;background:#F8F9FB;padding:8px 12px;margin-top:auto}
+.selbar .n{background:#003FB1;color:#fff;font-family:'JetBrains Mono',monospace;font-weight:700;text-align:center}
+.selseg{margin-left:auto}
+.selseg button{height:60px;min-width:190px;font-size:16px}
+.selseg button .ms{font-size:22px}
+.plan{width:740px;height:342px;margin:auto 0}
+</style></head>
+<body>
+<header>
+  <div class="hl">
+    <span class="title">Malelane Packer HMI</span><div class="vdiv"></div>
+    <span class="page">Line Overview</span>
+    <div class="pill mono" id="ind-machine-state"><span class="lamp" id="lamp-machine" style="width:10px;height:10px;background:#16A34A"></span>RUNNING</div>
+  </div>
+  <div class="hr">
+    <div class="seg"><button id="btn-mode-auto" class="on"><span class="ms">autorenew</span>AUTO</button><button id="btn-mode-manual"><span class="ms">pan_tool</span>MANUAL</button><button id="btn-mode-wash"><span class="ms">water_drop</span>WASH</button></div>
+    <div class="clock mono"><span class="ms" style="font-size:18px">schedule</span>14:32:05</div>
+  </div>
+</header>
+<div class="wrap">
+<main>
+  <section class="card">
+    <div class="ch"><h3 class="ct">Packing Line Layout</h3><span class="sub mono">TAP A NUMBER TO OPEN ITS MANUAL CONTROL</span></div>
+    <div class="plan">
+      <img src="line_layout.png" alt="Malelane packing line"/>
+<button class="mk" id="nav-dev-elevator" style="left:10.1%;top:16.0%">1</button>
+<button class="mk" id="nav-dev-reject" style="left:3.4%;top:21.6%">2</button>
+<button class="mk" id="nav-dev-selector" style="left:17.3%;top:33.3%">3</button>
+<button class="mk" id="nav-dev-4st-conv" style="left:23.0%;top:20.5%">4</button>
+<button class="mk key" id="nav-dev-4station" style="left:27.4%;top:16.0%">5</button>
+<button class="mk" id="nav-dev-bm-infeed" style="left:25.6%;top:36.1%">6</button>
+<button class="mk key" id="nav-dev-bagmaker" style="left:33.8%;top:49.4%">7</button>
+<button class="mk" id="nav-dev-outfeed" style="left:41.5%;top:63.9%">8</button>
+<button class="mk" id="nav-dev-scurve" style="left:53.9%;top:68.4%">9</button>
+<button class="mk" id="nav-dev-main" style="left:67.8%;top:53.9%">10</button>
+<button class="mk" id="nav-dev-end" style="left:80.7%;top:39.4%">12</button>
+<button class="mk" id="nav-dev-singulator" style="left:40.0%;top:40.0%">13</button>
+<button class="mk" id="nav-dev-xray" style="left:89.5%;top:42.8%">14</button>
+<button class="mk" id="nav-dev-xray-outfeed" style="left:96.5%;top:57%">15</button>
+    </div>
+  </section>
+</main>
+<nav>
+  <div class="sys"><div class="sq"><span class="ms">dns</span></div><div><div style="font-weight:700;font-size:14px">System Active</div><div class="mono" style="font-size:10px;color:#737686">V2.4.1 Build 902</div></div></div>
+  <div class="items">
+    <button id="nav-overview" class="on"><span class="ms">home</span>Home / Overview</button>
+        <button id="nav-recipes"><span class="ms">menu_book</span>Recipes</button>
+    <button id="nav-alarms"><span class="ms">notifications_active</span>Alarms<span class="badge">3</span></button>
+  </div>
+  <div class="es"><span class="lamp" id="lamp-estop" style="width:20px;height:20px;background:#16A34A"></span><div><span class="lbl mono">E-Stop</span><span class="mono" style="font-weight:700;font-size:13px">OK · HARDWIRED</span></div></div>
+</nav>
+</div>
+</body></html>

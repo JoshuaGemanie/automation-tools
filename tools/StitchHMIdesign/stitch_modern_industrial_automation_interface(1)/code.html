@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+
+<html class="h-full" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Industrial Nexus HMI - System Overview</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&amp;family=JetBrains+Mono:wght@500;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "primary-container": "#1a56db",
+                        "secondary-fixed": "#d9e3f4",
+                        "on-tertiary-fixed-variant": "#802a00",
+                        "outline": "#737686",
+                        "on-tertiary-fixed": "#380d00",
+                        "primary": "#003fb1",
+                        "surface-dim": "#d9dadc",
+                        "surface-tint": "#1353d8",
+                        "surface": "#f8f9fb",
+                        "primary-fixed": "#dbe1ff",
+                        "on-primary": "#ffffff",
+                        "on-tertiary": "#ffffff",
+                        "secondary": "#555f6d",
+                        "surface-variant": "#e1e2e4",
+                        "tertiary-fixed-dim": "#ffb59a",
+                        "on-error-container": "#93000a",
+                        "on-secondary": "#ffffff",
+                        "secondary-fixed-dim": "#bdc7d8",
+                        "on-secondary-container": "#596372",
+                        "surface-container-lowest": "#ffffff",
+                        "surface-container": "#edeef0",
+                        "error-container": "#ffdad6",
+                        "outline-variant": "#c3c5d7",
+                        "secondary-container": "#d6e0f1",
+                        "surface-bright": "#f8f9fb",
+                        "inverse-surface": "#2e3132",
+                        "tertiary": "#852b00",
+                        "surface-container-highest": "#e1e2e4",
+                        "on-surface-variant": "#434654",
+                        "on-error": "#ffffff",
+                        "on-surface": "#191c1e",
+                        "on-secondary-fixed": "#121c28",
+                        "inverse-primary": "#b5c4ff",
+                        "tertiary-container": "#ad3b00",
+                        "on-background": "#191c1e",
+                        "surface-container-low": "#f3f4f6",
+                        "on-primary-fixed": "#00174d",
+                        "inverse-on-surface": "#f0f1f3",
+                        "on-secondary-fixed-variant": "#3e4755",
+                        "error": "#ba1a1a",
+                        "background": "#f8f9fb",
+                        "tertiary-fixed": "#ffdbcf",
+                        "on-primary-container": "#d4dcff",
+                        "on-tertiary-container": "#ffd4c5",
+                        "primary-fixed-dim": "#b5c4ff",
+                        "surface-container-high": "#e7e8ea",
+                        "on-primary-fixed-variant": "#003dab"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "base": "8px",
+                        "margin-screen": "16px",
+                        "touch-target": "48px",
+                        "gutter": "16px",
+                        "nav-width": "220px"
+                    },
+                    "fontFamily": {
+                        "headline-sm": ["Inter"],
+                        "body-md": ["Inter"],
+                        "label-sm": ["JetBrains Mono"],
+                        "headline-md": ["Inter"],
+                        "display-lg": ["Inter"],
+                        "label-md": ["JetBrains Mono"],
+                        "body-lg": ["Inter"],
+                        "data-display": ["JetBrains Mono"]
+                    },
+                    "fontSize": {
+                        "headline-sm": ["18px", {"lineHeight": "24px", "fontWeight": "600"}],
+                        "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                        "label-sm": ["11px", {"lineHeight": "14px", "fontWeight": "500"}],
+                        "headline-md": ["20px", {"lineHeight": "28px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                        "display-lg": ["32px", {"lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "label-md": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "500"}],
+                        "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                        "data-display": ["24px", {"lineHeight": "32px", "fontWeight": "700"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        body { 
+            background-color: #F4F5F7; 
+            width: 1024px; 
+            height: 600px; 
+            margin: 0 auto; 
+            position: relative;
+            box-shadow: 0 0 40px rgba(0,0,0,0.1);
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: #f1f1f1; }
+        ::-webkit-scrollbar-thumb { background: #c3c5d7; }
+        ::-webkit-scrollbar-thumb:hover { background: #737686; }
+        
+        .piston-animation-container {
+            position: relative;
+            height: 100px;
+            overflow: hidden;
+            background: #edeef0;
+        }
+        .piston-rod {
+            transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+    </style>
+</head>
+<body class="flex flex-col overflow-hidden font-body-md text-on-surface bg-background">
+<!-- TopAppBar -->
+<header class="bg-surface text-primary border-b border-outline-variant flex justify-between items-center h-touch-target px-4 w-full z-40 shrink-0">
+<div class="flex items-center gap-4">
+<span class="font-headline-md text-headline-md font-bold text-on-surface">Industrial Nexus HMI</span>
+<div class="h-6 w-px bg-outline-variant"></div>
+<div class="flex items-center gap-2">
+<span class="font-headline-sm text-headline-sm">System Overview</span>
+<div class="flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-surface-container-high">
+<span class="w-2 h-2 rounded-full bg-green-500 animate-pulse"></span>
+<span class="font-label-sm text-label-sm uppercase tracking-wider">Running</span>
+</div>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<div class="flex bg-surface-container rounded p-0.5 border border-outline-variant">
+<button class="px-3 py-0.5 font-label-md text-label-md transition-all rounded bg-primary text-on-primary" id="mode-auto">AUTO</button>
+<button class="px-3 py-0.5 font-label-md text-label-md transition-all rounded text-on-surface-variant hover:bg-surface-variant" id="mode-manual">MANUAL</button>
+</div>
+<div class="flex items-center gap-2 text-secondary">
+<span class="material-symbols-outlined text-[18px]">schedule</span>
+<span class="font-label-md text-label-md font-bold" id="live-clock">14:32:05</span>
+</div>
+<div class="flex gap-2">
+<button class="material-symbols-outlined text-secondary hover:text-primary transition-colors p-1.5 rounded">settings</button>
+<button class="material-symbols-outlined text-secondary hover:text-primary transition-colors p-1.5 rounded">help</button>
+<button class="material-symbols-outlined text-secondary hover:text-primary transition-colors p-1.5 rounded">account_circle</button>
+</div>
+</div>
+</header>
+<div class="flex flex-1 overflow-hidden relative">
+<!-- Main Canvas Area -->
+<main class="flex-1 p-4 mr-nav-width overflow-y-auto">
+<!-- Process Control Grid -->
+<div class="grid grid-cols-12 gap-4">
+<!-- VFD Motor Blocks Row -->
+<div class="col-span-12 grid grid-cols-3 gap-4">
+<!-- Motor 1 -->
+<section class="bg-white border border-outline-variant p-4 flex flex-col gap-2">
+<div class="flex justify-between items-start">
+<h3 class="font-headline-sm text-headline-sm">VFD Motor 1</h3>
+<span class="material-symbols-outlined text-primary" style="font-variation-settings: 'FILL' 1;">electric_bolt</span>
+</div>
+<div class="flex items-center justify-between py-2 border-y border-surface-container">
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm text-secondary">SPEED</span>
+<span class="font-data-display text-data-display text-primary">50.0 <span class="text-sm">Hz</span></span>
+</div>
+<div class="text-right">
+<span class="font-label-sm text-label-sm text-on-surface-variant block mb-1">STATUS</span>
+<span class="bg-green-100 text-green-800 px-1.5 py-0.5 font-label-sm text-label-sm rounded uppercase font-bold">Running</span>
+</div>
+</div>
+<div class="grid grid-cols-2 gap-2 mt-1">
+<button class="py-2 border-2 border-green-600 text-green-700 font-bold hover:bg-green-50 transition-colors active:scale-95 text-sm">START</button>
+<button class="py-2 bg-red-600 text-white font-bold hover:bg-red-700 transition-colors active:scale-95 text-sm">STOP</button>
+</div>
+</section>
+<!-- Motor 2 -->
+<section class="bg-white border border-outline-variant p-4 flex flex-col gap-2">
+<div class="flex justify-between items-start">
+<h3 class="font-headline-sm text-headline-sm">VFD Motor 2</h3>
+<span class="material-symbols-outlined text-primary" style="font-variation-settings: 'FILL' 1;">electric_bolt</span>
+</div>
+<div class="flex items-center justify-between py-2 border-y border-surface-container">
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm text-secondary">SPEED</span>
+<span class="font-data-display text-data-display text-primary">50.0 <span class="text-sm">Hz</span></span>
+</div>
+<div class="text-right">
+<span class="font-label-sm text-label-sm text-on-surface-variant block mb-1">STATUS</span>
+<span class="bg-green-100 text-green-800 px-1.5 py-0.5 font-label-sm text-label-sm rounded uppercase font-bold">Running</span>
+</div>
+</div>
+<div class="grid grid-cols-2 gap-2 mt-1">
+<button class="py-2 border-2 border-green-600 text-green-700 font-bold hover:bg-green-50 transition-colors active:scale-95 text-sm">START</button>
+<button class="py-2 bg-red-600 text-white font-bold hover:bg-red-700 transition-colors active:scale-95 text-sm">STOP</button>
+</div>
+</section>
+<!-- Motor 3 -->
+<section class="bg-white border border-outline-variant p-4 flex flex-col gap-2">
+<div class="flex justify-between items-start">
+<h3 class="font-headline-sm text-headline-sm">VFD Motor 3</h3>
+<span class="material-symbols-outlined text-secondary" style="font-variation-settings: 'FILL' 1;">electric_bolt</span>
+</div>
+<div class="flex items-center justify-between py-2 border-y border-surface-container">
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm text-secondary">SPEED</span>
+<span class="font-data-display text-data-display text-outline">00.0 <span class="text-sm">Hz</span></span>
+</div>
+<div class="text-right">
+<span class="font-label-sm text-label-sm text-on-surface-variant block mb-1">STATUS</span>
+<span class="bg-surface-container-highest text-secondary px-1.5 py-0.5 font-label-sm text-label-sm rounded uppercase font-bold">Stopped</span>
+</div>
+</div>
+<div class="grid grid-cols-2 gap-2 mt-1">
+<button class="py-2 border-2 border-green-600 text-green-700 font-bold hover:bg-green-50 transition-colors active:scale-95 text-sm">START</button>
+<button class="py-2 bg-red-600 text-white font-bold opacity-50 cursor-not-allowed text-sm">STOP</button>
+</div>
+</section>
+</div>
+<!-- Pneumatic Control & System Metrics -->
+<div class="col-span-8">
+<section class="bg-white border border-outline-variant p-4 h-full flex flex-col">
+<div class="flex justify-between items-center mb-4">
+<h3 class="font-headline-sm text-headline-sm">Pneumatic Assembly A-102</h3>
+<span class="font-label-md text-label-md text-secondary">Air Pressure: 6.2 Bar</span>
+</div>
+<div class="flex flex-1 gap-4">
+<div class="flex-1 piston-animation-container border border-outline-variant flex items-center justify-center">
+<div class="relative w-full h-full flex items-center justify-center p-4">
+<div class="absolute left-4 w-1/3 h-8 bg-surface-container-highest border-2 border-outline z-10"></div>
+<div class="piston-rod w-1/2 h-3 bg-outline-variant absolute left-1/4 transform translate-x-0" id="piston-rod"></div>
+<div class="absolute right-4 w-3 h-16 bg-primary-container"></div>
+</div>
+<div class="absolute bottom-2 left-4 right-4 flex justify-between px-2">
+<span class="font-label-sm text-[10px] text-primary font-bold" id="label-retracted">RETRACTED</span>
+<span class="font-label-sm text-[10px] text-secondary" id="label-extended">EXTENDED</span>
+</div>
+</div>
+<div class="w-48 flex flex-col gap-2">
+<button class="flex-1 border border-outline text-on-surface font-bold hover:bg-surface-container transition-all flex items-center justify-center gap-2 text-sm" onclick="setPiston(true)">
+<span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+                                    EXTEND
+                                </button>
+<button class="flex-1 border border-outline text-on-surface font-bold hover:bg-surface-container transition-all flex items-center justify-center gap-2 text-sm" onclick="setPiston(false)">
+<span class="material-symbols-outlined text-[18px]">arrow_back</span>
+                                    RETRACT
+                                </button>
+</div>
+</div>
+</section>
+</div>
+<div class="col-span-4 flex flex-col gap-4">
+<!-- Environment Metrics -->
+<div class="bg-white border border-outline-variant p-4 flex-1">
+<h4 class="font-label-md text-label-md text-secondary uppercase mb-3">Plant Environment</h4>
+<div class="grid grid-cols-2 gap-2">
+<div>
+<span class="font-label-sm text-label-sm block">Temp</span>
+<span class="font-headline-sm text-headline-sm">24.5 °C</span>
+</div>
+<div>
+<span class="font-label-sm text-label-sm block">Humidity</span>
+<span class="font-headline-sm text-headline-sm">42 %</span>
+</div>
+</div>
+<div class="mt-4 pt-4 border-t border-outline-variant">
+<span class="font-label-sm text-label-sm block mb-1.5">Process Efficiency</span>
+<div class="w-full h-2.5 bg-surface-container rounded-full overflow-hidden">
+<div class="h-full bg-primary" style="width: 88%;"></div>
+</div>
+<span class="font-label-md text-label-md text-right block mt-1">88.4%</span>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- SideNavBar - Permanent and Fixed -->
+<nav class="bg-surface-container dark:bg-surface-container-highest text-primary font-label-md text-label-md absolute right-0 top-0 h-full w-nav-width z-50 border-l border-outline-variant flex flex-col pt-0">
+<!-- Header/Status -->
+<div class="px-4 py-4 border-b border-outline-variant bg-surface-container">
+<div class="flex items-center gap-3 mb-1">
+<div class="w-8 h-8 bg-primary-container rounded flex items-center justify-center">
+<span class="material-symbols-outlined text-on-primary-container text-[20px]">dns</span>
+</div>
+<div>
+<div class="font-bold text-on-surface text-sm">System Active</div>
+<div class="text-[10px] text-secondary opacity-70">V2.4.1 Build 902</div>
+</div>
+</div>
+</div>
+<!-- Nav Links -->
+<div class="flex-1 py-2">
+<a class="flex items-center px-4 h-10 bg-primary-container text-on-primary-container border-r-4 border-primary transition-all duration-150 active:scale-95 group" href="#">
+<span class="material-symbols-outlined mr-3 text-[20px]">home</span>
+<span class="flex-1 text-sm">Home / Overview</span>
+</a>
+<a class="flex items-center px-4 h-10 text-on-surface-variant hover:bg-secondary-container transition-all duration-150 active:scale-95 group" href="#">
+<span class="material-symbols-outlined mr-3 text-secondary text-[20px]">settings_remote</span>
+<span class="flex-1 text-sm">Manual Control</span>
+</a>
+<a class="flex items-center px-4 h-10 text-on-surface-variant hover:bg-secondary-container transition-all duration-150 active:scale-95 group" href="#">
+<span class="material-symbols-outlined mr-3 text-secondary text-[20px]">notifications_active</span>
+<span class="flex-1 text-sm">Alarms</span>
+<span class="bg-red-500 text-white text-[10px] font-bold px-1.5 rounded-full ml-auto">3</span>
+</a>
+</div>
+<!-- Emergency Stop Footer -->
+<div class="p-3">
+<button class="w-full py-3 bg-error text-on-error font-black text-sm rounded shadow-lg active:scale-95 transition-transform flex items-center justify-center gap-2">
+<span class="material-symbols-outlined text-[18px]">report</span>
+                    EMERGENCY STOP
+                </button>
+</div>
+</nav>
+</div>
+<script>
+        // Live Clock
+        function updateClock() {
+            const now = new Date();
+            const timeStr = now.getHours().toString().padStart(2, '0') + ':' +
+                            now.getMinutes().toString().padStart(2, '0') + ':' +
+                            now.getSeconds().toString().padStart(2, '0');
+            const clockEl = document.getElementById('live-clock');
+            if (clockEl) clockEl.innerText = timeStr;
+        }
+        setInterval(updateClock, 1000);
+        updateClock();
+
+        // Mode Toggle
+        const btnAuto = document.getElementById('mode-auto');
+        const btnManual = document.getElementById('mode-manual');
+
+        if (btnAuto && btnManual) {
+            btnAuto.addEventListener('click', () => {
+                btnAuto.className = "px-3 py-0.5 font-label-md text-label-md transition-all rounded bg-primary text-on-primary";
+                btnManual.className = "px-3 py-0.5 font-label-md text-label-md transition-all rounded text-on-surface-variant hover:bg-surface-variant";
+            });
+
+            btnManual.addEventListener('click', () => {
+                btnManual.className = "px-3 py-0.5 font-label-md text-label-md transition-all rounded bg-primary text-on-primary";
+                btnAuto.className = "px-3 py-0.5 font-label-md text-label-md transition-all rounded text-on-surface-variant hover:bg-surface-variant";
+            });
+        }
+
+        // Piston Animation
+        function setPiston(isExtended) {
+            const rod = document.getElementById('piston-rod');
+            const lExt = document.getElementById('label-extended');
+            const lRet = document.getElementById('label-retracted');
+
+            if (rod && lExt && lRet) {
+                if (isExtended) {
+                    rod.style.transform = 'translateX(40px)';
+                    lExt.classList.add('text-primary', 'font-bold');
+                    lExt.classList.remove('text-secondary');
+                    lRet.classList.remove('text-primary', 'font-bold');
+                    lRet.classList.add('text-secondary');
+                } else {
+                    rod.style.transform = 'translateX(0px)';
+                    lRet.classList.add('text-primary', 'font-bold');
+                    lRet.classList.remove('text-secondary');
+                    lExt.classList.remove('text-primary', 'font-bold');
+                    lExt.classList.add('text-secondary');
+                }
+            }
+        }
+    </script>
+</body></html>

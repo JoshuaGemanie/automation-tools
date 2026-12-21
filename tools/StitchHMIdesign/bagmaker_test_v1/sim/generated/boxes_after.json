@@ -1,0 +1,249 @@
+{
+ "ind-mode": null,
+ "btn-mode-auto": [
+  594.7,
+  4.5,
+  92,
+  38
+ ],
+ "btn-mode-manual": [
+  688.7,
+  4.5,
+  103.3,
+  38
+ ],
+ "btn-mode-wash": [
+  794,
+  4.5,
+  92,
+  38
+ ],
+ "clock-time": [
+  905,
+  7.5,
+  103,
+  32
+ ],
+ "nav-back-bagmaker": [
+  16,
+  64,
+  150,
+  44
+ ],
+ "lamp-sim-product-call": [
+  44,
+  179,
+  20,
+  20
+ ],
+ "btn-sim-product-call": [
+  270,
+  167,
+  150,
+  44
+ ],
+ "lamp-sim-bm-fault": [
+  44,
+  245,
+  20,
+  20
+ ],
+ "btn-sim-bm-fault": [
+  270,
+  233,
+  150,
+  44
+ ],
+ "lamp-sim-bm-stopped": [
+  44,
+  311,
+  20,
+  20
+ ],
+ "btn-sim-bm-stopped": [
+  270,
+  299,
+  150,
+  44
+ ],
+ "lamp-sim-pocket-0": [
+  72.5,
+  382.5,
+  16,
+  16
+ ],
+ "lamp-sim-pocket-1": [
+  173.5,
+  382.5,
+  16,
+  16
+ ],
+ "lamp-sim-pocket-2": [
+  274.5,
+  382.5,
+  16,
+  16
+ ],
+ "lamp-sim-pocket-3": [
+  375.5,
+  382.5,
+  16,
+  16
+ ],
+ "val-sim-flap-pos": [
+  44,
+  449,
+  72,
+  30
+ ],
+ "val-sim-pending": [
+  248,
+  449,
+  72,
+  30
+ ],
+ "val-sim-dumps": [
+  486,
+  178,
+  72,
+  30
+ ],
+ "val-sim-empty-bags": [
+  637,
+  178,
+  72,
+  30
+ ],
+ "val-sim-drops": [
+  486,
+  236,
+  72,
+  30
+ ],
+ "val-sim-double-bags": [
+  637,
+  236,
+  72,
+  30
+ ],
+ "val-sim-bags": [
+  486,
+  294,
+  72,
+  30
+ ],
+ "val-sim-double-portions": [
+  637,
+  294,
+  72,
+  30
+ ],
+ "val-sim-moves-busy": [
+  637,
+  352,
+  72,
+  30
+ ],
+ "val-sim-drops-busy": [
+  637,
+  410,
+  72,
+  30
+ ],
+ "btn-sim-count-reset": [
+  475,
+  453,
+  296,
+  44
+ ],
+ "val-sim-ready-off": [
+  109,
+  543,
+  125.2,
+  32
+ ],
+ "val-sim-flap-pitch": [
+  244.2,
+  543,
+  125.2,
+  32
+ ],
+ "val-sim-bm-start": [
+  379.4,
+  543,
+  125.2,
+  32
+ ],
+ "val-sim-bm-bag": [
+  514.6,
+  543,
+  125.2,
+  32
+ ],
+ "val-sim-bm-own-bag": [
+  649.8,
+  543,
+  125.2,
+  32
+ ],
+ "nav-overview": [
+  805,
+  121,
+  219,
+  40
+ ],
+ "nav-alarms": [
+  805,
+  161,
+  219,
+  40
+ ],
+ "lamp-alarm-fault": [
+  980,
+  175,
+  12,
+  12
+ ],
+ "lamp-alarm-warning": [
+  996,
+  175,
+  12,
+  12
+ ],
+ "lamp-line-running": [
+  927.4,
+  218,
+  14,
+  14
+ ],
+ "btn-line-start": [
+  828,
+  238,
+  173,
+  44
+ ],
+ "btn-line-stop": [
+  828,
+  288,
+  173,
+  44
+ ],
+ "btn-line-reset": [
+  828,
+  338,
+  173,
+  44
+ ],
+ "lamp-reset-needed": [
+  828,
+  388,
+  14,
+  14
+ ],
+ "lamp-estop": [
+  830,
+  550,
+  20,
+  20
+ ]
+}

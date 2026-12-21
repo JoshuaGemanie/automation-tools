@@ -1,0 +1,39 @@
+=== screen 1: 01_overview  22:29:23
+row   2: Data Display > Time Display        (921,7) 103x32  Style=Transparent
+row   3: Button > Momentary                 (611,4) 93x39  Write Address=$100.0, Style=Invisible
+row   4: Button > Momentary                 (705,4) 104x39  Write Address=$100.1, Style=Invisible
+row   5: Button > Momentary                 (810,4) 93x39  Write Address=$100.2, Style=Invisible
+row   6: Button > Goto Screen               (137,136) 31x31  Goto Screen=4 - Screen_4, Style=Invisible
+row   7: Button > Goto Screen               (96,188) 31x31  Goto Screen=5 - Screen_5, Style=Invisible
+row   8: Button > Goto Screen               (179,184) 31x31  Goto Screen=6 - Screen_6, Style=Invisible
+row   9: Button > Goto Screen               (210,175) 31x31  Goto Screen=7 - Screen_7, Style=Invisible
+row  10: Button > Goto Screen               (258,184) 31x31  Goto Screen=8 - Screen_8, Style=Invisible
+row  11: Button > Goto Screen               (225,235) 31x31  Goto Screen=9 - Screen_9, Style=Invisible
+row  12: Button > Goto Screen               (277,296) 31x31  Goto Screen=10 - Screen_10, Style=Invisible
+row  13: Button > Goto Screen               (336,363) 31x31  Goto Screen=11 - Screen_11, Style=Invisible
+row  14: Button > Goto Screen               (439,396) 31x31  Goto Screen=12 - Screen_12, Style=Invisible
+row  15: Button > Goto Screen               (421,429) 31x31  Goto Screen=13 - Screen_13, Style=Invisible
+row  16: Button > Goto Screen               (506,351) 31x31  Goto Screen=14 - Screen_14, Style=Invisible
+row  17: Button > Goto Screen               (668,341) 31x31  Goto Screen=15 - Screen_15, Style=Invisible
+row  18: Button > Goto Screen               (210,441) 31x31  Goto Screen=16 - Screen_16, Style=Invisible
+row  19: Graphic > State Graphic            (534,145) 16x16  State Counts=2, Read Address=$100.3, Data Type=Bit, tiles 16,17
+row  20: Graphic > State Graphic            (728,145) 16x16  State Counts=2, Read Address=$100.4, Data Type=Bit, tiles 16,17
+row  21: Graphic > State Graphic            (534,169) 16x16  State Counts=2, Read Address=$100.5, Data Type=Bit, tiles 16,17
+row  22: Graphic > State Graphic            (728,169) 16x16  State Counts=2, Read Address=$100.6, Data Type=Bit, tiles 16,17
+row  23: Graphic > State Graphic            (534,193) 16x16  State Counts=2, Read Address=$100.7, Data Type=Bit, tiles 16,17
+row  24: Graphic > State Graphic            (728,193) 16x16  State Counts=2, Read Address=$100.8, Data Type=Bit, tiles 16,17
+row  25: Graphic > State Graphic            (534,217) 16x16  State Counts=2, Read Address=$100.9, Data Type=Bit, tiles 16,17
+row  26: Graphic > State Graphic            (728,217) 16x16  State Counts=2, Read Address=$100.10, Data Type=Bit, tiles 16,17
+row  27: Graphic > State Graphic            (534,241) 16x16  State Counts=2, Read Address=$100.11, Data Type=Bit, tiles 16,17
+row  28: Graphic > State Graphic            (728,241) 16x16  State Counts=2, Read Address=$100.12, Data Type=Bit, tiles 16,17
+row  29: Graphic > State Graphic            (534,265) 16x16  State Counts=2, Read Address=$100.13, Data Type=Bit, tiles 16,17
+row  30: Graphic > State Graphic            (728,265) 16x16  State Counts=2, Read Address=$100.14, Data Type=Bit, tiles 16,17
+row  31: Graphic > State Graphic            (534,289) 16x16  State Counts=2, Read Address=$100.15, Data Type=Bit, tiles 16,17
+row  32: Button > Goto Screen               (805,121) 219x48  Goto Screen=1 - Screen_1, Style=Invisible
+row  33: Button > Goto Screen               (805,169) 219x48  Goto Screen=2 - Screen_2, Style=Invisible
+row  34: Button > Goto Screen               (805,217) 219x48  Goto Screen=3 - Screen_3, Style=Invisible
+row  35: Graphic > State Graphic            (830,552) 16x16  State Counts=2, Read Address=$101.0, Data Type=Bit, tiles 16,17
+then: background 01_overview.svg (tile 0) on the whole page, sent to the back
+Screen 1 - Screen_1 is already open.
+Could not find the Button control on the Elements ribbon (is the Elements tab showing?).
+=== STOPPED at screen 1 (01_overview)

@@ -1,0 +1,18 @@
+16 screen(s) -> ..\StitchHMIdesign\hmi\svg_bg  at 1024x600
+  01_overview: 0 masks flattened, 827 KB, qt5 mismatch 0.94%, chromium mismatch 0.55%
+  02_recipes: 0 masks flattened, 169 KB, qt5 mismatch 0.44%, chromium mismatch 0.46%
+  03_alarms: 0 masks flattened, 111 KB, qt5 mismatch 0.24%, chromium mismatch 0.25%
+  04_dev_elevator: 0 masks flattened, 161 KB, qt5 mismatch 0.37%, chromium mismatch 0.39%
+  05_dev_infeed: 0 masks flattened, 160 KB, qt5 mismatch 0.36%, chromium mismatch 0.38%
+  06_dev_feed_hopper: 0 masks flattened, 154 KB, qt5 mismatch 0.35%, chromium mismatch 0.36%
+  07_dev_cleated: 0 masks flattened, 162 KB, qt5 mismatch 0.38%, chromium mismatch 0.40%
+  08_dev_4head: 0 masks flattened, 165 KB, qt5 mismatch 0.35%, chromium mismatch 0.37%
+  09_dev_bagger_feed: 0 masks flattened, 168 KB, qt5 mismatch 0.39%, chromium mismatch 0.41%
+  10_dev_bagger: 0 masks flattened, 161 KB, qt5 mismatch 0.36%, chromium mismatch 0.38%
+  11_dev_outfeed: 0 masks flattened, 167 KB, qt5 mismatch 0.38%, chromium mismatch 0.40%
+  12_dev_scurve: 0 masks flattened, 165 KB, qt5 mismatch 0.38%, chromium mismatch 0.40%
+  13_dev_main: 0 masks flattened, 163 KB, qt5 mismatch 0.38%, chromium mismatch 0.40%
+  14_dev_merge: 0 masks flattened, 163 KB, qt5 mismatch 0.38%, chromium mismatch 0.40%
+  15_dev_end: 0 masks flattened, 168 KB, qt5 mismatch 0.40%, chromium mismatch 0.42%
+  16_dev_return: 0 masks flattened, 160 KB, qt5 mismatch 0.37%, chromium mismatch 0.38%
+DIAScreen: Picture Bank -> import the .svg files. Place <name>.svg as a Picture at 0,0 sized 1024x600; place each element at the X/Y/W/H in <name>/elements.csv (Button: state 0 = normal file, state 1 = _pressed file).

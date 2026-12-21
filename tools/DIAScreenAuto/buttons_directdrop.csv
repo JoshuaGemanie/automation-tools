@@ -1,0 +1,11 @@
+Type,Count,Label
+Momentary,1,start
+Momentary,1,stop
+Momentary,1,estop
+Momentary,1,sim auto
+Momentary,1,fill conveyor
+Momentary,1,auto
+Momentary,1,wash
+Momentary,1,man
+Momentary,1,4head2
+Momentary,1,empty

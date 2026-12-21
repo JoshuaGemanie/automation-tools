@@ -1,0 +1,8 @@
+Type,Label,X,Y,Width,Height,Write Address,Read Address,Invisible Address,Interlock Address,Element Description
+Momentary,START,20,20,120,60,M0,X0.1,,M9,
+Maintained,RUN,160,20,120,60,M1,M1,$10.0,,run_toggle
+Simple Indicator,MOTOR,300,20,120,60,,Y0.0,,,
+Numeric Display,,20,110,140,50,,D100,,,
+Numeric Entry,,180,110,140,50,D200,D200,,,
+Goto Screen,BACK,340,110,100,50,,,,,
+Rectangle,,20,190,200,80,,,,,

@@ -1,0 +1,111 @@
+{
+ "ind-mode": null,
+ "btn-mode-auto": [
+  594.7,
+  4.5,
+  92,
+  38
+ ],
+ "btn-mode-manual": [
+  688.7,
+  4.5,
+  103.3,
+  38
+ ],
+ "btn-mode-wash": [
+  794,
+  4.5,
+  92,
+  38
+ ],
+ "clock-time": [
+  905,
+  7.5,
+  103,
+  32
+ ],
+ "nav-back-overview": [
+  16,
+  64,
+  150,
+  44
+ ],
+ "lamp-vs-line": [
+  33,
+  233.5,
+  18,
+  18
+ ],
+ "lamp-vs-ready": [
+  33,
+  271.5,
+  18,
+  18
+ ],
+ "lamp-vs-fault": [
+  33,
+  309.5,
+  18,
+  18
+ ],
+ "nav-overview": [
+  805,
+  121,
+  219,
+  40
+ ],
+ "nav-alarms": [
+  805,
+  161,
+  219,
+  40
+ ],
+ "lamp-alarm-fault": [
+  980,
+  175,
+  12,
+  12
+ ],
+ "lamp-alarm-warning": [
+  996,
+  175,
+  12,
+  12
+ ],
+ "lamp-line-running": [
+  927.4,
+  218,
+  14,
+  14
+ ],
+ "btn-line-start": [
+  828,
+  238,
+  173,
+  44
+ ],
+ "btn-line-stop": [
+  828,
+  288,
+  173,
+  44
+ ],
+ "btn-line-reset": [
+  828,
+  338,
+  173,
+  44
+ ],
+ "lamp-reset-needed": [
+  828,
+  388,
+  14,
+  14
+ ],
+ "lamp-estop": [
+  830,
+  550,
+  20,
+  20
+ ]
+}

@@ -1,0 +1,434 @@
+Screen,No,Element id,Variable,Notes
+home,1,btn-mode-auto,hmi_xAutoPB,Momentary - PLC releases it
+home,1,btn-mode-manual,hmi_xManualPB,Momentary - PLC releases it
+home,1,btn-mode-wash,hmi_xWashPB,Momentary - PLC releases it
+home,1,ind-mode,hmi_iModeSelect,"Multistate Indicator on the word: 0 MANUAL, 1 AUTO, 2 WASH"
+home,1,nav-overview,,Goto Screen 1
+home,1,nav-alarms,,Goto Screen 4
+home,1,lamp-alarm-fault,hmi_xFaultIcon,red
+home,1,lamp-alarm-warning,hmi_xWarningIcon,amber
+home,1,lamp-line-running,q_xAutoOnLamp,green
+home,1,btn-line-start,hmi_xStart,Momentary
+home,1,btn-line-stop,hmi_xStop,Momentary
+home,1,btn-line-reset,hmi_xReset,Momentary
+home,1,lamp-reset-needed,hmi_xResetReady,amber
+home,1,lamp-estop,i_xEStop,green = released (sim: M400)
+home,1,nav-dev-bm-infeed,,Goto Screen 2
+home,1,nav-dev-bm-infeed-row,,Goto Screen 2
+home,1,nav-dev-bagmaker,,Goto Screen 3
+home,1,nav-dev-bagmaker-row,,Goto Screen 3
+home,1,nav-dev-elevator,,Goto Screen 6
+home,1,nav-dev-elevator-row,,Goto Screen 6
+home,1,nav-dev-reject,,Goto Screen 7
+home,1,nav-dev-reject-row,,Goto Screen 7
+home,1,nav-dev-4st-conv,,Goto Screen 8
+home,1,nav-dev-4st-conv-row,,Goto Screen 8
+home,1,nav-dev-outfeed,,Goto Screen 9
+home,1,nav-dev-outfeed-row,,Goto Screen 9
+home,1,nav-dev-scurve,,Goto Screen 10
+home,1,nav-dev-scurve-row,,Goto Screen 10
+home,1,nav-dev-main,,Goto Screen 11
+home,1,nav-dev-main-row,,Goto Screen 11
+home,1,nav-dev-end,,Goto Screen 12
+home,1,nav-dev-end-row,,Goto Screen 12
+home,1,nav-dev-xray-outfeed,,Goto Screen 13
+home,1,nav-dev-xray-outfeed-row,,Goto Screen 13
+home,1,nav-dev-cw-feed,,Goto Screen 15
+home,1,nav-dev-cw-feed-row,,Goto Screen 15
+home,1,nav-dev-l3-scurve,,Goto Screen 16
+home,1,nav-dev-l3-scurve-row,,Goto Screen 16
+home,1,nav-dev-singulator,,Goto Screen 17
+home,1,nav-dev-singulator-row,,Goto Screen 17
+home,1,nav-dev-checkweigher,,Goto Screen 18
+home,1,nav-dev-checkweigher-row,,Goto Screen 18
+home,1,nav-dev-vac,,Goto Screen 19
+home,1,nav-dev-vac-row,,Goto Screen 19
+home,1,lamp-elevator,q_xVSD9_Run,green
+home,1,lamp-reject,q_xVSD7_Run,green
+home,1,lamp-4st-conv,q_xVSD8_Run,green
+home,1,lamp-bm-infeed,q_xVSD2_Run,green
+home,1,lamp-bm-healthy,i_xBM_Signal1,green
+home,1,lamp-bm-busy,hmi_xBM_Busy,green
+home,1,lamp-outfeed,q_xVSD5_Run,green
+home,1,lamp-scurve,q_xVSD4_Run,green
+home,1,lamp-main,q_xVSD3_Run,green
+home,1,lamp-end,q_xVSD6_Run,green
+home,1,lamp-singulator,q_xStartSingulator,green
+home,1,lamp-xray,i_xXray_Signal1,green = ready
+home,1,lamp-xray-outfeed,q_xVSD1_Run,green
+home,1,lamp-vac,i_xMultiVac_Ready,green = ready
+home,1,lamp-cw-feed,q_xVSD10_Run,green
+home,1,lamp-checkweigher,i_xCW_Signal1,green = ready
+home,1,lamp-l3-scurve,q_xVSD11_Run,green
+home,1,lamp-chute-1,i_xChute1_LightCurtain,green
+home,1,lamp-chute-2,i_xChute2_LightCurtain,green
+home,1,lamp-chute-3,i_xChute3_LightCurtain,green
+home,1,lamp-chute-4,i_xChute4_LightCurtain,green
+home,1,ind-selector,hmi_iLineSelect,"Multistate Indicator: 0 -> BM, 1 -> VAC"
+home,1,btn-selector-bm,hmi_xSelBagMaker,Momentary - PLC releases it; only while not running
+home,1,btn-selector-vac,hmi_xSelVacuumSealer,Momentary - PLC releases it; only while not running
+bm_infeed,2,btn-mode-auto,hmi_xAutoPB,Momentary - PLC releases it
+bm_infeed,2,btn-mode-manual,hmi_xManualPB,Momentary - PLC releases it
+bm_infeed,2,btn-mode-wash,hmi_xWashPB,Momentary - PLC releases it
+bm_infeed,2,ind-mode,hmi_iModeSelect,"Multistate Indicator on the word: 0 MANUAL, 1 AUTO, 2 WASH"
+bm_infeed,2,nav-overview,,Goto Screen 1
+bm_infeed,2,nav-alarms,,Goto Screen 4
+bm_infeed,2,lamp-alarm-fault,hmi_xFaultIcon,red
+bm_infeed,2,lamp-alarm-warning,hmi_xWarningIcon,amber
+bm_infeed,2,lamp-line-running,q_xAutoOnLamp,green
+bm_infeed,2,btn-line-start,hmi_xStart,Momentary
+bm_infeed,2,btn-line-stop,hmi_xStop,Momentary
+bm_infeed,2,btn-line-reset,hmi_xReset,Momentary
+bm_infeed,2,lamp-reset-needed,hmi_xResetReady,amber
+bm_infeed,2,lamp-estop,i_xEStop,green = released (sim: M400)
+bm_infeed,2,nav-back-overview,,Goto Screen 1
+bm_infeed,2,lamp-bm-infeed,q_xVSD2_Run,green
+bm_infeed,2,val-cv06-step,hmi_iCV06_IndexStep,Numeric Display
+bm_infeed,2,val-cv06-fault-code,hmi_iCV06_IndexFaultCode,Numeric Display
+bm_infeed,2,val-cv06-count,hmi_diCV06_IndexCount,"Numeric Display, DINT (D6-D7)"
+bm_infeed,2,lamp-cv06-flap,i_xMW_IndexSensor,green
+bm_infeed,2,lamp-ishida-ready,i_xMW_DumpComplete,green
+bm_infeed,2,lamp-cv06-wait,hmi_xCV06_WaitRequest,amber
+bm_infeed,2,lamp-cv06-stored,hmi_xCV06_RequestStored,amber
+bm_infeed,2,lamp-cv06-full,hmi_xCV06_Full,green
+bm_infeed,2,lamp-cv06-index-fault,hmi_xCV06_IndexFault,red
+bm_infeed,2,lamp-cv06-empty,hmi_xCV06_Empty,amber
+bm_infeed,2,btn-cv06-empty,hmi_xCV06_Empty,Maintained (toggle) - the PLC switches it off when empty
+bm_infeed,2,val-mw-pulse-time,hmi_wMW_PulseTime,"Numeric Entry, x100 ms, 1 decimal"
+bm_infeed,2,val-cv06-settle-time,hmi_wCV06_SettleTime,"Numeric Entry, x100 ms, 1 decimal"
+bm_infeed,2,val-cv06-timeout,hmi_wCV06_IndexTimeout,"Numeric Entry, x100 ms, 1 decimal"
+bm_infeed,2,val-cv06-empty-time,hmi_wCV06_EmptyTime,"Numeric Entry, x100 ms, 1 decimal"
+bm_infeed,2,val-ls-drop-time,hmi_wLS_DropTime,"Numeric Entry, x100 ms, 1 decimal (D50, Update 15)"
+bm_infeed,2,val-cv06-dump-step,hmi_iCV06_DumpStep,"Numeric Display (D51, Update 16)"
+bm_infeed,2,val-ls-drop-delay,hmi_wLS_DropDelay,"Numeric Entry, x100 ms, 1 decimal (D52, Update 16b)"
+bm_infeed,2,val-cv06-full-pockets,hmi_iCV06_FullPockets,"Numeric Entry, INT 0-11, 0 decimals (D49, Update 18) - taken only while the infeed is stopped"
+bm_infeed,2,btn-cv06-count-reset,hmi_xCV06_CountReset,Momentary - PLC releases it
+bagmaker,3,btn-mode-auto,hmi_xAutoPB,Momentary - PLC releases it
+bagmaker,3,btn-mode-manual,hmi_xManualPB,Momentary - PLC releases it
+bagmaker,3,btn-mode-wash,hmi_xWashPB,Momentary - PLC releases it
+bagmaker,3,ind-mode,hmi_iModeSelect,"Multistate Indicator on the word: 0 MANUAL, 1 AUTO, 2 WASH"
+bagmaker,3,nav-overview,,Goto Screen 1
+bagmaker,3,nav-alarms,,Goto Screen 4
+bagmaker,3,lamp-alarm-fault,hmi_xFaultIcon,red
+bagmaker,3,lamp-alarm-warning,hmi_xWarningIcon,amber
+bagmaker,3,lamp-line-running,q_xAutoOnLamp,green
+bagmaker,3,btn-line-start,hmi_xStart,Momentary
+bagmaker,3,btn-line-stop,hmi_xStop,Momentary
+bagmaker,3,btn-line-reset,hmi_xReset,Momentary
+bagmaker,3,lamp-reset-needed,hmi_xResetReady,amber
+bagmaker,3,lamp-estop,i_xEStop,green = released (sim: M400)
+bagmaker,3,nav-back-overview,,Goto Screen 1
+bagmaker,3,nav-sim,,Goto Screen 5
+bagmaker,3,lamp-bm-healthy,i_xBM_Signal1,green
+bagmaker,3,val-bm-step,hmi_iBM_Step,Numeric Display
+bagmaker,3,lamp-bm-busy,hmi_xBM_Busy,green
+bagmaker,3,lamp-bm-run,q_xBM_RUN,green
+bagmaker,3,lamp-bm-drop,hmi_xBM_ProductAtFront,amber
+bagmaker,3,lamp-bm-fault,hmi_xBM_Fault,red
+bagmaker,3,lamp-bm-reset-ready,hmi_xBM_ResetReady,amber
+bagmaker,3,btn-bm-test-run,hmi_BM_Test_trigger,Momentary - PLC releases it; Manual only
+bagmaker,3,btn-bm-skip-wait,hmi_xBM_Request,Momentary - PLC releases it
+bagmaker,3,val-bm-run-pulse,hmi_wBM_DropSignalTime,"Numeric Entry, x100 ms, 1 decimal"
+bagmaker,3,val-bm-after-delay,hmi_wBM_ReadyDelay,"Numeric Entry, x100 ms, 1 decimal"
+bagmaker,3,val-bm-recover-time,hmi_wBM_RecoverTime,"Numeric Entry, x100 ms, 1 decimal"
+alarms,4,btn-mode-auto,hmi_xAutoPB,Momentary - PLC releases it
+alarms,4,btn-mode-manual,hmi_xManualPB,Momentary - PLC releases it
+alarms,4,btn-mode-wash,hmi_xWashPB,Momentary - PLC releases it
+alarms,4,ind-mode,hmi_iModeSelect,"Multistate Indicator on the word: 0 MANUAL, 1 AUTO, 2 WASH"
+alarms,4,nav-overview,,Goto Screen 1
+alarms,4,nav-alarms,,Goto Screen 4
+alarms,4,lamp-alarm-fault,hmi_xFaultIcon,red
+alarms,4,lamp-alarm-warning,hmi_xWarningIcon,amber
+alarms,4,lamp-line-running,q_xAutoOnLamp,green
+alarms,4,btn-line-start,hmi_xStart,Momentary
+alarms,4,btn-line-stop,hmi_xStop,Momentary
+alarms,4,btn-line-reset,hmi_xReset,Momentary
+alarms,4,lamp-reset-needed,hmi_xResetReady,amber
+alarms,4,lamp-estop,i_xEStop,green = released (sim: M400)
+alarms,4,btn-alarm-ack,,Alarm acknowledge (panel function)
+alarms,4,btn-alarm-reset,hmi_xReset,Momentary
+sim,5,btn-mode-auto,hmi_xAutoPB,Momentary - PLC releases it
+sim,5,btn-mode-manual,hmi_xManualPB,Momentary - PLC releases it
+sim,5,btn-mode-wash,hmi_xWashPB,Momentary - PLC releases it
+sim,5,ind-mode,hmi_iModeSelect,"Multistate Indicator on the word: 0 MANUAL, 1 AUTO, 2 WASH"
+sim,5,nav-overview,,Goto Screen 1
+sim,5,nav-alarms,,Goto Screen 4
+sim,5,lamp-alarm-fault,hmi_xFaultIcon,red
+sim,5,lamp-alarm-warning,hmi_xWarningIcon,amber
+sim,5,lamp-line-running,q_xAutoOnLamp,green
+sim,5,btn-line-start,hmi_xStart,Momentary
+sim,5,btn-line-stop,hmi_xStop,Momentary
+sim,5,btn-line-reset,hmi_xReset,Momentary
+sim,5,lamp-reset-needed,hmi_xResetReady,amber
+sim,5,lamp-estop,i_xEStop,green = released (sim: M400)
+sim,5,nav-back-bagmaker,,Goto Screen 3
+sim,5,btn-sim-product-call,hmi_xSimProductCall,Maintained (toggle)
+sim,5,lamp-sim-product-call,hmi_xSimProductCall,green
+sim,5,btn-sim-bm-fault,hmi_xSimBM_Fault,Maintained (toggle)
+sim,5,lamp-sim-bm-fault,hmi_xSimBM_Fault,red
+sim,5,btn-sim-bm-stopped,hmi_xSimBM_Stopped,Maintained (toggle)
+sim,5,lamp-sim-bm-stopped,hmi_xSimBM_Stopped,amber
+sim,5,lamp-sim-pocket-0,,address D25.0 (hmi_iSimPockets bit 0)
+sim,5,lamp-sim-pocket-1,,address D25.1
+sim,5,lamp-sim-pocket-2,,address D25.2
+sim,5,lamp-sim-pocket-3,,address D25.3
+sim,5,val-sim-flap-pos,hmi_iSimFlapPos,Numeric Display
+sim,5,val-sim-pending,hmi_iSimPending,Numeric Display
+sim,5,val-sim-dumps,hmi_iSimDumps,Numeric Display
+sim,5,val-sim-drops,hmi_iSimDrops,Numeric Display
+sim,5,val-sim-bags,hmi_iSimBags,Numeric Display
+sim,5,val-sim-empty-bags,hmi_iSimEmptyBags,Numeric Display
+sim,5,val-sim-double-bags,hmi_iSimDoubleBags,Numeric Display
+sim,5,val-sim-double-portions,hmi_iSimDoublePortions,Numeric Display
+sim,5,val-sim-moves-busy,hmi_iSimMovesWhileBusy,Numeric Display
+sim,5,val-sim-drops-busy,hmi_iSimDropsWhileBusy,Numeric Display
+sim,5,btn-sim-count-reset,hmi_xSimCountReset,Momentary - sim releases it
+sim,5,val-sim-ready-off,hmi_wSimReadyOffTime,"Numeric Entry, x100 ms, 1 decimal"
+sim,5,val-sim-flap-pitch,hmi_iSimFlapPitch,"Numeric Entry, x100 ms, 1 decimal"
+sim,5,val-sim-bm-start,hmi_wSimBM_StartDelay,"Numeric Entry, x100 ms, 1 decimal"
+sim,5,val-sim-bm-bag,hmi_wSimBM_BagTime,"Numeric Entry, x100 ms, 1 decimal"
+sim,5,val-sim-bm-own-bag,hmi_wSimBM_OwnBagDelay,"Numeric Entry, x100 ms, 1 decimal"
+cv01,6,btn-mode-auto,hmi_xAutoPB,Momentary - PLC releases it
+cv01,6,btn-mode-manual,hmi_xManualPB,Momentary - PLC releases it
+cv01,6,btn-mode-wash,hmi_xWashPB,Momentary - PLC releases it
+cv01,6,ind-mode,hmi_iModeSelect,"Multistate Indicator on the word: 0 MANUAL, 1 AUTO, 2 WASH"
+cv01,6,nav-overview,,Goto Screen 1
+cv01,6,nav-alarms,,Goto Screen 4
+cv01,6,lamp-alarm-fault,hmi_xFaultIcon,red
+cv01,6,lamp-alarm-warning,hmi_xWarningIcon,amber
+cv01,6,lamp-line-running,q_xAutoOnLamp,green
+cv01,6,btn-line-start,hmi_xStart,Momentary
+cv01,6,btn-line-stop,hmi_xStop,Momentary
+cv01,6,btn-line-reset,hmi_xReset,Momentary
+cv01,6,lamp-reset-needed,hmi_xResetReady,amber
+cv01,6,lamp-estop,i_xEStop,green = released (sim: M400)
+cv01,6,nav-back-overview,,Goto Screen 1
+cv01,6,lamp-cv01-running,q_xVSD9_Run,green
+cv01,6,lamp-cv01-healthy,i_xVSD9_Status,green (sim: M4xx)
+cv01,6,lamp-cv01-fault,hmi_xCV01_Fault,red
+cv01,6,btn-cv01-jog,hmi_xCV01_Jog,Momentary - hold to run; MANUAL only
+cv02,7,btn-mode-auto,hmi_xAutoPB,Momentary - PLC releases it
+cv02,7,btn-mode-manual,hmi_xManualPB,Momentary - PLC releases it
+cv02,7,btn-mode-wash,hmi_xWashPB,Momentary - PLC releases it
+cv02,7,ind-mode,hmi_iModeSelect,"Multistate Indicator on the word: 0 MANUAL, 1 AUTO, 2 WASH"
+cv02,7,nav-overview,,Goto Screen 1
+cv02,7,nav-alarms,,Goto Screen 4
+cv02,7,lamp-alarm-fault,hmi_xFaultIcon,red
+cv02,7,lamp-alarm-warning,hmi_xWarningIcon,amber
+cv02,7,lamp-line-running,q_xAutoOnLamp,green
+cv02,7,btn-line-start,hmi_xStart,Momentary
+cv02,7,btn-line-stop,hmi_xStop,Momentary
+cv02,7,btn-line-reset,hmi_xReset,Momentary
+cv02,7,lamp-reset-needed,hmi_xResetReady,amber
+cv02,7,lamp-estop,i_xEStop,green = released (sim: M400)
+cv02,7,nav-back-overview,,Goto Screen 1
+cv02,7,lamp-cv02-running,q_xVSD7_Run,green
+cv02,7,lamp-cv02-healthy,i_xVSD7_Status,green (sim: M4xx)
+cv02,7,lamp-cv02-fault,hmi_xCV02_Fault,red
+cv02,7,btn-cv02-jog,hmi_xCV02_Jog,Momentary - hold to run; MANUAL only
+cv04,8,btn-mode-auto,hmi_xAutoPB,Momentary - PLC releases it
+cv04,8,btn-mode-manual,hmi_xManualPB,Momentary - PLC releases it
+cv04,8,btn-mode-wash,hmi_xWashPB,Momentary - PLC releases it
+cv04,8,ind-mode,hmi_iModeSelect,"Multistate Indicator on the word: 0 MANUAL, 1 AUTO, 2 WASH"
+cv04,8,nav-overview,,Goto Screen 1
+cv04,8,nav-alarms,,Goto Screen 4
+cv04,8,lamp-alarm-fault,hmi_xFaultIcon,red
+cv04,8,lamp-alarm-warning,hmi_xWarningIcon,amber
+cv04,8,lamp-line-running,q_xAutoOnLamp,green
+cv04,8,btn-line-start,hmi_xStart,Momentary
+cv04,8,btn-line-stop,hmi_xStop,Momentary
+cv04,8,btn-line-reset,hmi_xReset,Momentary
+cv04,8,lamp-reset-needed,hmi_xResetReady,amber
+cv04,8,lamp-estop,i_xEStop,green = released (sim: M400)
+cv04,8,nav-back-overview,,Goto Screen 1
+cv04,8,lamp-cv04-running,q_xVSD8_Run,green
+cv04,8,lamp-cv04-healthy,i_xVSD8_Status,green (sim: M4xx)
+cv04,8,lamp-cv04-fault,hmi_xCV04_Fault,red
+cv04,8,btn-cv04-jog,hmi_xCV04_Jog,Momentary - hold to run; MANUAL only
+cv08,9,btn-mode-auto,hmi_xAutoPB,Momentary - PLC releases it
+cv08,9,btn-mode-manual,hmi_xManualPB,Momentary - PLC releases it
+cv08,9,btn-mode-wash,hmi_xWashPB,Momentary - PLC releases it
+cv08,9,ind-mode,hmi_iModeSelect,"Multistate Indicator on the word: 0 MANUAL, 1 AUTO, 2 WASH"
+cv08,9,nav-overview,,Goto Screen 1
+cv08,9,nav-alarms,,Goto Screen 4
+cv08,9,lamp-alarm-fault,hmi_xFaultIcon,red
+cv08,9,lamp-alarm-warning,hmi_xWarningIcon,amber
+cv08,9,lamp-line-running,q_xAutoOnLamp,green
+cv08,9,btn-line-start,hmi_xStart,Momentary
+cv08,9,btn-line-stop,hmi_xStop,Momentary
+cv08,9,btn-line-reset,hmi_xReset,Momentary
+cv08,9,lamp-reset-needed,hmi_xResetReady,amber
+cv08,9,lamp-estop,i_xEStop,green = released (sim: M400)
+cv08,9,nav-back-overview,,Goto Screen 1
+cv08,9,lamp-cv08-running,q_xVSD5_Run,green
+cv08,9,lamp-cv08-healthy,i_xVSD5_Status,green (sim: M4xx)
+cv08,9,lamp-cv08-fault,hmi_xCV08_Fault,red
+cv08,9,btn-cv08-jog,hmi_xCV08_Jog,Momentary - hold to run; MANUAL only
+cv09,10,btn-mode-auto,hmi_xAutoPB,Momentary - PLC releases it
+cv09,10,btn-mode-manual,hmi_xManualPB,Momentary - PLC releases it
+cv09,10,btn-mode-wash,hmi_xWashPB,Momentary - PLC releases it
+cv09,10,ind-mode,hmi_iModeSelect,"Multistate Indicator on the word: 0 MANUAL, 1 AUTO, 2 WASH"
+cv09,10,nav-overview,,Goto Screen 1
+cv09,10,nav-alarms,,Goto Screen 4
+cv09,10,lamp-alarm-fault,hmi_xFaultIcon,red
+cv09,10,lamp-alarm-warning,hmi_xWarningIcon,amber
+cv09,10,lamp-line-running,q_xAutoOnLamp,green
+cv09,10,btn-line-start,hmi_xStart,Momentary
+cv09,10,btn-line-stop,hmi_xStop,Momentary
+cv09,10,btn-line-reset,hmi_xReset,Momentary
+cv09,10,lamp-reset-needed,hmi_xResetReady,amber
+cv09,10,lamp-estop,i_xEStop,green = released (sim: M400)
+cv09,10,nav-back-overview,,Goto Screen 1
+cv09,10,lamp-cv09-running,q_xVSD4_Run,green
+cv09,10,lamp-cv09-healthy,i_xVSD4_Status,green (sim: M4xx)
+cv09,10,lamp-cv09-fault,hmi_xCV09_Fault,red
+cv09,10,btn-cv09-jog,hmi_xCV09_Jog,Momentary - hold to run; MANUAL only
+cv10,11,btn-mode-auto,hmi_xAutoPB,Momentary - PLC releases it
+cv10,11,btn-mode-manual,hmi_xManualPB,Momentary - PLC releases it
+cv10,11,btn-mode-wash,hmi_xWashPB,Momentary - PLC releases it
+cv10,11,ind-mode,hmi_iModeSelect,"Multistate Indicator on the word: 0 MANUAL, 1 AUTO, 2 WASH"
+cv10,11,nav-overview,,Goto Screen 1
+cv10,11,nav-alarms,,Goto Screen 4
+cv10,11,lamp-alarm-fault,hmi_xFaultIcon,red
+cv10,11,lamp-alarm-warning,hmi_xWarningIcon,amber
+cv10,11,lamp-line-running,q_xAutoOnLamp,green
+cv10,11,btn-line-start,hmi_xStart,Momentary
+cv10,11,btn-line-stop,hmi_xStop,Momentary
+cv10,11,btn-line-reset,hmi_xReset,Momentary
+cv10,11,lamp-reset-needed,hmi_xResetReady,amber
+cv10,11,lamp-estop,i_xEStop,green = released (sim: M400)
+cv10,11,nav-back-overview,,Goto Screen 1
+cv10,11,lamp-cv10-running,q_xVSD3_Run,green
+cv10,11,lamp-cv10-healthy,i_xVSD3_Status,green (sim: M4xx)
+cv10,11,lamp-cv10-fault,hmi_xCV10_Fault,red
+cv10,11,btn-cv10-jog,hmi_xCV10_Jog,Momentary - hold to run; MANUAL only
+cv12,12,btn-mode-auto,hmi_xAutoPB,Momentary - PLC releases it
+cv12,12,btn-mode-manual,hmi_xManualPB,Momentary - PLC releases it
+cv12,12,btn-mode-wash,hmi_xWashPB,Momentary - PLC releases it
+cv12,12,ind-mode,hmi_iModeSelect,"Multistate Indicator on the word: 0 MANUAL, 1 AUTO, 2 WASH"
+cv12,12,nav-overview,,Goto Screen 1
+cv12,12,nav-alarms,,Goto Screen 4
+cv12,12,lamp-alarm-fault,hmi_xFaultIcon,red
+cv12,12,lamp-alarm-warning,hmi_xWarningIcon,amber
+cv12,12,lamp-line-running,q_xAutoOnLamp,green
+cv12,12,btn-line-start,hmi_xStart,Momentary
+cv12,12,btn-line-stop,hmi_xStop,Momentary
+cv12,12,btn-line-reset,hmi_xReset,Momentary
+cv12,12,lamp-reset-needed,hmi_xResetReady,amber
+cv12,12,lamp-estop,i_xEStop,green = released (sim: M400)
+cv12,12,nav-back-overview,,Goto Screen 1
+cv12,12,lamp-cv12-running,q_xVSD6_Run,green
+cv12,12,lamp-cv12-healthy,i_xVSD6_Status,green (sim: M4xx)
+cv12,12,lamp-cv12-fault,hmi_xCV12_Fault,red
+cv12,12,btn-cv12-jog,hmi_xCV12_Jog,Momentary - hold to run; MANUAL only
+cv15,13,btn-mode-auto,hmi_xAutoPB,Momentary - PLC releases it
+cv15,13,btn-mode-manual,hmi_xManualPB,Momentary - PLC releases it
+cv15,13,btn-mode-wash,hmi_xWashPB,Momentary - PLC releases it
+cv15,13,ind-mode,hmi_iModeSelect,"Multistate Indicator on the word: 0 MANUAL, 1 AUTO, 2 WASH"
+cv15,13,nav-overview,,Goto Screen 1
+cv15,13,nav-alarms,,Goto Screen 4
+cv15,13,lamp-alarm-fault,hmi_xFaultIcon,red
+cv15,13,lamp-alarm-warning,hmi_xWarningIcon,amber
+cv15,13,lamp-line-running,q_xAutoOnLamp,green
+cv15,13,btn-line-start,hmi_xStart,Momentary
+cv15,13,btn-line-stop,hmi_xStop,Momentary
+cv15,13,btn-line-reset,hmi_xReset,Momentary
+cv15,13,lamp-reset-needed,hmi_xResetReady,amber
+cv15,13,lamp-estop,i_xEStop,green = released (sim: M400)
+cv15,13,nav-back-overview,,Goto Screen 1
+cv15,13,lamp-cv15-running,q_xVSD1_Run,green
+cv15,13,lamp-cv15-healthy,i_xVSD1_Status,green (sim: M4xx)
+cv15,13,lamp-cv15-fault,hmi_xCV15_Fault,red
+cv15,13,btn-cv15-jog,hmi_xCV15_Jog,Momentary - hold to run; MANUAL only
+cv16,15,btn-mode-auto,hmi_xAutoPB,Momentary - PLC releases it
+cv16,15,btn-mode-manual,hmi_xManualPB,Momentary - PLC releases it
+cv16,15,btn-mode-wash,hmi_xWashPB,Momentary - PLC releases it
+cv16,15,ind-mode,hmi_iModeSelect,"Multistate Indicator on the word: 0 MANUAL, 1 AUTO, 2 WASH"
+cv16,15,nav-overview,,Goto Screen 1
+cv16,15,nav-alarms,,Goto Screen 4
+cv16,15,lamp-alarm-fault,hmi_xFaultIcon,red
+cv16,15,lamp-alarm-warning,hmi_xWarningIcon,amber
+cv16,15,lamp-line-running,q_xAutoOnLamp,green
+cv16,15,btn-line-start,hmi_xStart,Momentary
+cv16,15,btn-line-stop,hmi_xStop,Momentary
+cv16,15,btn-line-reset,hmi_xReset,Momentary
+cv16,15,lamp-reset-needed,hmi_xResetReady,amber
+cv16,15,lamp-estop,i_xEStop,green = released (sim: M400)
+cv16,15,nav-back-overview,,Goto Screen 1
+cv16,15,lamp-cv16-running,q_xVSD10_Run,green
+cv16,15,lamp-cv16-healthy,i_xVSD10_Status,green (sim: M4xx)
+cv16,15,lamp-cv16-fault,hmi_xCV16_Fault,red
+cv16,15,btn-cv16-jog,hmi_xCV16_Jog,Momentary - hold to run; MANUAL only
+cv18,16,btn-mode-auto,hmi_xAutoPB,Momentary - PLC releases it
+cv18,16,btn-mode-manual,hmi_xManualPB,Momentary - PLC releases it
+cv18,16,btn-mode-wash,hmi_xWashPB,Momentary - PLC releases it
+cv18,16,ind-mode,hmi_iModeSelect,"Multistate Indicator on the word: 0 MANUAL, 1 AUTO, 2 WASH"
+cv18,16,nav-overview,,Goto Screen 1
+cv18,16,nav-alarms,,Goto Screen 4
+cv18,16,lamp-alarm-fault,hmi_xFaultIcon,red
+cv18,16,lamp-alarm-warning,hmi_xWarningIcon,amber
+cv18,16,lamp-line-running,q_xAutoOnLamp,green
+cv18,16,btn-line-start,hmi_xStart,Momentary
+cv18,16,btn-line-stop,hmi_xStop,Momentary
+cv18,16,btn-line-reset,hmi_xReset,Momentary
+cv18,16,lamp-reset-needed,hmi_xResetReady,amber
+cv18,16,lamp-estop,i_xEStop,green = released (sim: M400)
+cv18,16,nav-back-overview,,Goto Screen 1
+cv18,16,lamp-cv18-running,q_xVSD11_Run,green
+cv18,16,lamp-cv18-healthy,i_xVSD11_Status,green (sim: M4xx)
+cv18,16,lamp-cv18-fault,hmi_xCV18_Fault,red
+cv18,16,btn-cv18-jog,hmi_xCV18_Jog,Momentary - hold to run; MANUAL only
+sg,17,btn-mode-auto,hmi_xAutoPB,Momentary - PLC releases it
+sg,17,btn-mode-manual,hmi_xManualPB,Momentary - PLC releases it
+sg,17,btn-mode-wash,hmi_xWashPB,Momentary - PLC releases it
+sg,17,ind-mode,hmi_iModeSelect,"Multistate Indicator on the word: 0 MANUAL, 1 AUTO, 2 WASH"
+sg,17,nav-overview,,Goto Screen 1
+sg,17,nav-alarms,,Goto Screen 4
+sg,17,lamp-alarm-fault,hmi_xFaultIcon,red
+sg,17,lamp-alarm-warning,hmi_xWarningIcon,amber
+sg,17,lamp-line-running,q_xAutoOnLamp,green
+sg,17,btn-line-start,hmi_xStart,Momentary
+sg,17,btn-line-stop,hmi_xStop,Momentary
+sg,17,btn-line-reset,hmi_xReset,Momentary
+sg,17,lamp-reset-needed,hmi_xResetReady,amber
+sg,17,lamp-estop,i_xEStop,green = released (sim: M400)
+sg,17,nav-back-overview,,Goto Screen 1
+sg,17,lamp-sg-running,q_xStartSingulator,green
+sg,17,lamp-sg-line,hmi_xVacLineRun,green
+sg,17,btn-sg-jog,hmi_xSG_Jog,Momentary - hold to run; MANUAL only
+cw,18,btn-mode-auto,hmi_xAutoPB,Momentary - PLC releases it
+cw,18,btn-mode-manual,hmi_xManualPB,Momentary - PLC releases it
+cw,18,btn-mode-wash,hmi_xWashPB,Momentary - PLC releases it
+cw,18,ind-mode,hmi_iModeSelect,"Multistate Indicator on the word: 0 MANUAL, 1 AUTO, 2 WASH"
+cw,18,nav-overview,,Goto Screen 1
+cw,18,nav-alarms,,Goto Screen 4
+cw,18,lamp-alarm-fault,hmi_xFaultIcon,red
+cw,18,lamp-alarm-warning,hmi_xWarningIcon,amber
+cw,18,lamp-line-running,q_xAutoOnLamp,green
+cw,18,btn-line-start,hmi_xStart,Momentary
+cw,18,btn-line-stop,hmi_xStop,Momentary
+cw,18,btn-line-reset,hmi_xReset,Momentary
+cw,18,lamp-reset-needed,hmi_xResetReady,amber
+cw,18,lamp-estop,i_xEStop,green = released (sim: M400)
+cw,18,nav-back-overview,,Goto Screen 1
+cw,18,lamp-cw-signal,q_xCW_Signal1,green
+cw,18,lamp-cw-ready,i_xCW_Signal1,green
+cw,18,lamp-cw-fault,hmi_xCW_Fault,red
+vs,19,btn-mode-auto,hmi_xAutoPB,Momentary - PLC releases it
+vs,19,btn-mode-manual,hmi_xManualPB,Momentary - PLC releases it
+vs,19,btn-mode-wash,hmi_xWashPB,Momentary - PLC releases it
+vs,19,ind-mode,hmi_iModeSelect,"Multistate Indicator on the word: 0 MANUAL, 1 AUTO, 2 WASH"
+vs,19,nav-overview,,Goto Screen 1
+vs,19,nav-alarms,,Goto Screen 4
+vs,19,lamp-alarm-fault,hmi_xFaultIcon,red
+vs,19,lamp-alarm-warning,hmi_xWarningIcon,amber
+vs,19,lamp-line-running,q_xAutoOnLamp,green
+vs,19,btn-line-start,hmi_xStart,Momentary
+vs,19,btn-line-stop,hmi_xStop,Momentary
+vs,19,btn-line-reset,hmi_xReset,Momentary
+vs,19,lamp-reset-needed,hmi_xResetReady,amber
+vs,19,lamp-estop,i_xEStop,green = released (sim: M400)
+vs,19,nav-back-overview,,Goto Screen 1
+vs,19,lamp-vs-line,hmi_xVacLineRun,green
+vs,19,lamp-vs-ready,i_xMultiVac_Ready,green
+vs,19,lamp-vs-fault,hmi_xVS_Fault,red

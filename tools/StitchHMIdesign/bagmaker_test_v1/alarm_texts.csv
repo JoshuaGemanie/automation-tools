@@ -1,0 +1,25 @@
+Address,Class,Text
+D800.0,Fault,E-stop pressed (panel)
+D800.1,Fault,HMI E-stop pressed
+D800.2,Fault,VFD9 fault - 1 Incline elevator
+D800.3,Fault,VFD7 fault - 2 Reject conveyor
+D800.4,Fault,VFD8 fault - 4 4-station conveyor
+D800.5,Fault,VFD2 fault - 6 Bag maker infeed
+D800.6,Fault,VFD5 fault - 8 Bagger outfeed
+D800.7,Fault,VFD4 fault - 9 S-curve
+D800.8,Fault,VFD3 fault - 10 Main transfer
+D800.9,Fault,VFD6 fault - 12 End curve
+D800.10,Fault,VFD1 fault - 15 X-ray outfeed
+D800.11,Fault,X-ray not ready while running
+D800.12,Fault,Infeed: Ishida did not dump
+D800.13,Fault,Infeed: Ishida dump not finished
+D800.14,Fault,Infeed: flap stuck on the index sensor
+D800.15,Fault,Infeed: next flap not reached
+D801.0,Fault,Bag maker fault - infeed stopped
+D801.1,Fault,VFD10 fault - 16 Checkweigher feed
+D801.2,Fault,VFD11 fault - 18 Line 3 S-curve
+D801.3,Fault,Checkweigher not ready while running
+D801.4,Fault,Vacuum sealer not ready while running
+D802.0,Warning,E-stop released - press Reset
+D802.1,Warning,Empty conveyor running
+D802.2,Warning,Bag maker OK - press Reset

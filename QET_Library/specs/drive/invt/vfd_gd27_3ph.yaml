@@ -1,0 +1,77 @@
+# INVT GD27 drive 3-phase (standard) (QET_Library drive spec, 2026-11-20).
+# Terminals: INVT GD27 manual V1.4 (202508) 4.4.2 main circuit terminals, 4.5.2 control terminals figure 4-11 (user's GD27.pdf p. 2, 6).
+# Standard models (GD27-xxxG-4-B, 380-480 V). The (-) terminal (DC bus sharing; optional on frames A-C) is not drawn.
+# Power and RS-485 pins carry the names qet expand wires (R/L1 .. W/T3, PE.1 PE.2, SG+ SG- SGND), labelled
+# as INVT prints them; all other pins keep INVT's names. Blocks have no id: no group names on the symbol.
+brand: INVT
+model: "GD27 3~"
+order_no: "GD27-xxxG-4-B"
+key: vfd_gd27_3ph
+names:
+  en: "INVT GD27 drive 3-phase (standard)"
+  fr: "INVT GD27 drive 3-phase (standard)"
+  de: "INVT GD27 drive 3-phase (standard)"
+description: "INVT GD27 AC drive (standard model), 3-phase input, motor output, S1-S4 HDIA, AI1 AI2, AO1, Y1, relays RO1 RO2, RS-485"
+supply: 3x400VAC
+source: "INVT GD27 manual V1.4 (202508) 4.4.2 main circuit terminals, 4.5.2 control terminals figure 4-11 (user's GD27.pdf p. 2, 6)"
+unverified: false
+category: drive
+layout: box
+catalogue: {default_function: Variable speed drive, letter_code: T, device: gd27, bridges: PE.1-PE.2}
+blocks:
+  - id: ''
+    edge: n
+    pins:
+      - {name: "R/L1", label: "R"}
+      - {name: "S/L2", label: "S"}
+      - {name: "T/L3", label: "T"}
+      - {name: "PE.1", label: "PE"}
+  - id: ''
+    edge: n
+    pins:
+      - {name: "+", label: "(+)"}
+      - {name: "PB"}
+  - id: ''
+    edge: n
+    pins:
+      - {name: "S1"}
+      - {name: "S2"}
+      - {name: "S3"}
+      - {name: "S4"}
+      - {name: "HDIA"}
+      - {name: "GND"}
+      - {name: "+24V"}
+  - id: ''
+    edge: n
+    pins:
+      - {name: "+10V"}
+      - {name: "AI1"}
+      - {name: "AI2"}
+      - {name: "GND.2", label: "GND"}
+  - id: ''
+    edge: s
+    pins:
+      - {name: "U/T1", label: "U"}
+      - {name: "V/T2", label: "V"}
+      - {name: "W/T3", label: "W"}
+      - {name: "PE.2", label: "PE"}
+  - id: ''
+    edge: s
+    pins:
+      - {name: "AO1"}
+      - {name: "Y1"}
+  - id: ''
+    edge: s
+    pins:
+      - {name: "RO1A"}
+      - {name: "RO1B"}
+      - {name: "RO1C"}
+      - {name: "RO2A"}
+      - {name: "RO2B"}
+      - {name: "RO2C"}
+  - id: ''
+    edge: e
+    pins:
+      - {name: "SG+", label: "485+"}
+      - {name: "SG-", label: "485-"}
+      - {name: "SGND", label: "GND"}

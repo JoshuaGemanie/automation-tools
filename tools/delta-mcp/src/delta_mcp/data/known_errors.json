@@ -1,0 +1,50 @@
+[
+  {
+    "code": "0500.0203",
+    "pattern": "0500\\.0203|Unknown error",
+    "title": "Unknown error at the closing ')' of a function block call",
+    "cause": "The FB inside the DIADesigner project is a different version from the one the call expects (old body or old variable table imported). The call itself is usually fine.",
+    "fix": "Re-import the FB's .st body AND its _Vars.csv from the project folder. Run compare_fb_copies to see which copy is newest. To narrow it down, comment out the FB calls one at a time and compile.",
+    "source": "Template/CLAUDE.md (fixed 2026-12-03)"
+  },
+  {
+    "code": "0500.1001",
+    "pattern": "0500\\.1001|Unsupported Data type:\\s*TIMER",
+    "title": "Unsupported Data type: TIMER",
+    "cause": "A TIMER variable is declared in a function block's variable table. DIADesigner doesn't allow TIMER inside an FB.",
+    "fix": "Let the calling program own the timer (FB outputs q_xTimerRun / q_wTimerPreset, input i_xTimerDone - see FB_IndexConveyor), or use a T device directly in the FB body (then only one instance of that FB).",
+    "source": "Template/CLAUDE.md"
+  },
+  {
+    "code": "0500.1101",
+    "pattern": "0500\\.1101|Object recursion",
+    "title": "Object recursion",
+    "cause": "A function block declares an instance of itself in its own variable table.",
+    "fix": "Delete that row from the FB's _Vars.csv. FB instances belong in the calling program's local table.",
+    "source": "Template/CLAUDE.md"
+  },
+  {
+    "code": "",
+    "pattern": "not (been )?declared|undeclared|undefined|unknown (identifier|variable|symbol)|is not defined|cannot find",
+    "title": "Identifier not declared",
+    "cause": "The body uses a name that isn't in any imported variable table - usually a CSV that wasn't imported, or a typo.",
+    "fix": "Run check_file on the .st: it lists every undeclared name with the closest declared name. Import the missing CSV rows (GVL_HMI for hmi_ tags, the program's _Local.csv for m_ tags).",
+    "source": "general"
+  },
+  {
+    "code": "",
+    "pattern": "type mismatch|incompatible|cannot (be )?convert|implicit conversion",
+    "title": "Type mismatch",
+    "cause": "The two sides of an assignment or comparison have different types (e.g. INT := WORD, DINT into INT).",
+    "fix": "Check both tags' types in the CSVs (find_tags). Use an explicit conversion such as WORD_TO_INT / INT_TO_WORD, or change the tag type and re-import its row.",
+    "source": "general"
+  },
+  {
+    "code": "0500.0169",
+    "pattern": "(?i)conditional expression of CASE statement must be an integer type",
+    "title": "CASE selector must be INT/DINT (not WORD)",
+    "cause": "DIADesigner only accepts INT or DINT as the CASE selector. A WORD (e.g. an FB input i_wPockets WORD) gives this error even though the message talks about REAL.",
+    "fix": "Replace the CASE with an IF / ELSIF chain comparing the WORD with literals (IF x = 1 THEN ... ELSIF x = 2 THEN ...), which compiles, or make the selector an INT variable. Avoids needing conversion functions. Seen 2026-12-08, FB_IndexConveyor Update 14 line 118.",
+    "source": "learned"
+  }
+]

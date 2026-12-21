@@ -1,0 +1,37 @@
+﻿text,font_family,font_px,font_weight,color,align,x,y,w,h
+CONVEYOR LINE 1,Chakra Petch,20.0,700,#f1f5f9,start,61,15,183,27
+MOTOR CONTROL,Chakra Petch,12.0,700,#94a3b8,start,52,90,115,16
+MANUAL,ui-monospace,10.0,400,#64748b,start,204,91,34,13
+INTERLOCK ARMED • 400V 3-PH,ui-monospace,10.0,400,#64748b,center,60,498,149,12
+STATUS,Chakra Petch,12.0,700,#94a3b8,start,303,90,51,16
+I/O BUS,ui-monospace,10.0,400,#64748b,start,450,91,39,13
+RUNNING,Chakra Petch,14.0,600,#e2e8f0,start,324,158,64,19
+ON,ui-monospace,11.0,700,#34d399,start,463,160,13,14
+FAULT,Chakra Petch,14.0,600,#94a3b8,start,324,248,43,19
+CLEAR,ui-monospace,11.0,400,#64748b,start,445,250,31,14
+E-STOP OK,Chakra Petch,14.0,600,#e2e8f0,start,324,338,75,19
+READY,ui-monospace,11.0,700,#34d399,start,445,340,31,14
+GUARD CLOSED,Chakra Petch,14.0,600,#e2e8f0,start,324,428,108,19
+LOCKED,ui-monospace,11.0,700,#34d399,start,439,429,37,14
+SAFETY LOOP ACTIVE (CAT 4),ui-monospace,10.0,400,#64748b,center,314,498,144,12
+PROCESS VALUES,Chakra Petch,12.0,700,#94a3b8,start,555,90,120,16
+TELEMETRY • 100 Hz,ui-monospace,10.0,400,#22d3ee,start,893,91,99,13
+MOTOR SPEED,Chakra Petch,11.0,600,#94a3b8,start,548,179,81,15
+1450,JetBrains Mono,30.0,700,#22d3ee,start,548,197,72,40
+RPM,ui-monospace,12.0,500,#94a3b8,start,725,217,21,14
+MOTOR CURRENT,Chakra Petch,11.0,600,#94a3b8,start,781,179,98,15
+12.4,JetBrains Mono,30.0,700,#fbbf24,start,781,197,73,40
+A,ui-monospace,12.0,500,#94a3b8,start,972,217,7,14
+BELT SPEED,Chakra Petch,11.0,600,#94a3b8,start,548,272,69,14
+0.85,JetBrains Mono,30.0,700,#34d399,start,548,289,72,41
+m/s,ui-monospace,12.0,500,#94a3b8,start,725,309,21,15
+PART COUNT,Chakra Petch,11.0,600,#94a3b8,start,781,272,72,14
+1248,JetBrains Mono,30.0,700,#c084fc,start,781,289,73,41
+pcs,ui-monospace,12.0,500,#94a3b8,start,959,309,20,15
+SPEED SETPOINT,Chakra Petch,12.0,700,#cbd5e1,start,568,411,107,16
+0%,ui-monospace,10.0,400,#64748b,start,552,485,11,12
+25%,ui-monospace,10.0,400,#64748b,start,648,485,17,12
+50%,ui-monospace,10.0,400,#64748b,start,749,485,18,12
+75%,ui-monospace,10.0,400,#64748b,start,851,485,17,12
+100%,ui-monospace,10.0,400,#64748b,start,953,485,22,12
+"STATION #01 • 7"" TFT LCD (1024x600)",ui-monospace,12.0,400,#94a3b8,start,41,564,231,15
